@@ -1,0 +1,16 @@
+{
+  "name": "Cronómetro de canciones",
+  "short_name": "Canciones",
+  "description": "Cronómetro de un toque para medir la duración de cada canción.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d1e21",
+  "theme_color": "#1d1e21",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
