@@ -48,6 +48,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .sig{display:flex;gap:6px}
 .sig button{min-height:40px;min-width:56px;border-radius:20px;border:0;background:rgba(0,0,0,.2);color:var(--hi);font:700 15px Archivo,sans-serif;cursor:pointer}
 .sig button.on{background:var(--hi);color:var(--bg)}
+.snd{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:2px 2px 4px;scrollbar-width:none}
+.snd button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--soft);font:600 14px Archivo,sans-serif;cursor:pointer}
+.snd button.on{background:var(--acc);border-color:var(--acc);color:var(--hi)}
 #play{width:min(56vw,210px);aspect-ratio:1;border-radius:50%;border:0;background:var(--btn);color:var(--btnInk);cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px;box-shadow:0 10px 0 rgba(0,0,0,.22);transition:transform .08s,box-shadow .08s;touch-action:manipulation;font:800 22px Archivo,sans-serif}
 #play svg{width:56px;height:56px}
 #play:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.22)}
@@ -166,6 +169,7 @@ footer a{color:var(--hi)}
         <button class="up" data-step="1">+1</button><button class="up" data-step="2">+2</button><button class="up" data-step="5">+5</button><button class="up" data-step="10">+10</button>
       </div>
       <div class="sig" id="sig" aria-label="Compás"><button data-sig="4">4/4</button><button data-sig="3">3/4</button><button data-sig="6">6/8</button></div>
+      <div class="snd" id="snd" aria-label="Sonido del click"></div>
       <button id="play" aria-label="Iniciar click"><svg viewBox="0 0 24 24" fill="currentColor"><path id="playIco" d="M8 5v14l11-7z"/></svg></button>
     </div>
 
@@ -296,11 +300,37 @@ function toast(t,data){undoData=data;$('msgT').textContent=t;$('undo').hidden=!d
 
 /* ================= CLICK (metrónomo) ================= */
 let ac=null,playing=false,nextT=0,beat=0,schedId=0,marks=[];
+/* Sonidos del click: todos generados aquí mismo, sin archivos. lvl 2 = primer tiempo, 1 = acento secundario, 0 = normal */
+const SOUNDS=[['clasico','Clásico'],['madera','Madera'],['clave','Clave'],['cencerro','Cencerro'],['hihat','Hi-hat'],['suave','Suave']];
+let sound=(()=>{try{const s=localStorage.getItem('crono-sonido');return SOUNDS.some(x=>x[0]===s)?s:'clasico'}catch(e){return 'clasico'}})();
+let noiseBuf=null;
+function env(g,t,peak,dec,att=.002){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+dec)}
+function tone(t,type,f,peak,dec,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dec*.6);env(g,t,peak,dec);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dec+.02);return g}
 function blip(t,lvl){
-  const o=ac.createOscillator(),g=ac.createGain();
-  o.frequency.value=lvl===2?1700:lvl===1?1250:950;
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(lvl===2?1:.6,t+.002);g.gain.exponentialRampToValueAtTime(0.0001,t+.05);
-  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.06);
+  const a=lvl===2,m=lvl===1,v=a?1:m?.75:.6;
+  switch(sound){
+    case 'madera':tone(t,'sine',a?1250:m?1000:880,v,.07,a?700:520);tone(t,'triangle',a?2500:1900,v*.25,.02);break;
+    case 'clave':tone(t,'triangle',a?2900:m?2600:2350,v,.035);break;
+    case 'cencerro':{const g=ac.createGain(),bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=a?1000:820;bp.Q.value=3;env(g,t,v*.9,a?.22:.14);
+      [a?640:545,a?950:810].forEach(f=>{const o=ac.createOscillator();o.type='square';o.frequency.value=f;o.connect(bp);o.start(t);o.stop(t+.25)});bp.connect(g).connect(ac.destination);break}
+    case 'hihat':{if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+      const n=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noiseBuf;hp.type='highpass';hp.frequency.value=a?5000:7500;env(g,t,v*.8,a?.09:.045,.001);n.connect(hp).connect(g).connect(ac.destination);n.start(t);n.stop(t+.12);
+      if(a)tone(t,'sine',150,.7,.09,60);break}
+    case 'suave':tone(t,'sine',a?880:m?740:660,v*.45,.09,null);break;
+    default:tone(t,'sine',a?1700:m?1250:950,v,.05);
+  }
+}
+function getAc(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
+  return ac;
+}
+function renderSounds(){$('snd').innerHTML=SOUNDS.map(([k,n])=>`<button data-snd="${k}" class="${k===sound?'on':''}" aria-pressed="${k===sound}">${n}</button>`).join('')}
+async function chooseSound(k){
+  sound=k;try{localStorage.setItem('crono-sonido',k)}catch(e){}
+  renderSounds();
+  getAc();try{await ac.resume()}catch(e){}
+  if(!playing){blip(ac.currentTime+.03,2);blip(ac.currentTime+.03+60/bpm,0)}
 }
 function sched(){
   while(nextT<ac.currentTime+.12){
@@ -319,8 +349,7 @@ function renderBeats(){$('beats').innerHTML=Array.from({length:sig},(_,i)=>`<i c
 async function togglePlay(){
   if(playing){playing=false;clearInterval(schedId);marks=[];renderBeats()}
   else{
-    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-    if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
+    getAc();
     try{await ac.resume()}catch(e){}
     playing=true;beat=0;marks=[];nextT=ac.currentTime+.06;sched();schedId=setInterval(loop,20);
   }
@@ -580,6 +609,7 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(
 $('steps').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)setBpm(bpm+ +b.dataset.step)});
 $('sig').addEventListener('click',e=>{const b=e.target.closest('[data-sig]');if(b)setSig(b.dataset.sig)});
 $('play').addEventListener('click',togglePlay);
+$('snd').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b)chooseSound(b.dataset.snd)});
 $('big').addEventListener('click',toggleTimer);
 $('next').addEventListener('click',()=>{finish();begin();save();renderHist();renderCulto()});
 $('pause').addEventListener('click',()=>{const c=info(st.cur);if(!c||!seqs[c.u])return;const p=P[act];
@@ -652,7 +682,7 @@ setInterval(()=>{if(st.start)tick()},250);
 
 const saved=load(KEY,null);
 if(saved&&Array.isArray(saved.songs))st={sel:null,cur:null,plan:null,...saved};
-setBpm(130);setSig(4);
+setBpm(130);setSig(4);renderSounds();
 renderHist();renderCultos();renderRes();keepAwake();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
