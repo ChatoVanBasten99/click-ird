@@ -182,7 +182,7 @@ footer a{color:var(--hi)}
 </head>
 <body>
 <noscript><div style="position:fixed;inset:0;z-index:99;background:#222;color:#fff;padding:30px;font:18px system-ui">JavaScript está apagado en este navegador.<br><br>En iPhone: Ajustes → Safari → Avanzado → activar <b>JavaScript</b>.</div></noscript>
-<script>window.__errs=[];function __showErr(m){window.__errs.push(m);var d=document.getElementById('__err');if(!d){d=document.createElement('div');d.id='__err';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#a33;color:#fff;padding:10px 12px;border-radius:10px;font:13px/1.35 system-ui;white-space:pre-wrap;word-break:break-word';d.onclick=function(){d.remove()};(document.body||document.documentElement).appendChild(d)}d.textContent='Error (mándele una foto de esto a Claude, toque para cerrar):\n'+window.__errs.slice(-3).join('\n')}window.addEventListener('error',function(e){__showErr((e.message||'error')+' · línea '+(e.lineno||'?')+':'+(e.colno||'?'))});window.addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='AbortError')return;__showErr('Promesa: '+(r&&(r.message||r.name)||r))});</script>
+<script>function $(id){return document.getElementById(id)}window.__errs=[];function __showErr(m){window.__errs.push(m);var d=document.getElementById('__err');if(!d){d=document.createElement('div');d.id='__err';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#a33;color:#fff;padding:10px 12px;border-radius:10px;font:13px/1.35 system-ui;white-space:pre-wrap;word-break:break-word';d.onclick=function(){d.remove()};(document.body||document.documentElement).appendChild(d)}d.textContent='Error (mándele una foto de esto a Claude, toque para cerrar):\n'+window.__errs.slice(-3).join('\n')}window.addEventListener('error',function(e){__showErr((e.message||'error')+' · línea '+(e.lineno||'?')+':'+(e.colno||'?')+(e.error&&e.error.stack?'\n'+String(e.error.stack).split('\n').slice(0,6).join('\n'):''))});window.addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='AbortError')return;__showErr('Promesa: '+(r&&(r.message||r.name)||r))});</script>
 <main>
   <!-- ============ CLICK ============ -->
   <div class="tab" id="t-click">
@@ -315,7 +315,7 @@ const THEMES='1:Navidad|2:Alabanza|3:Adoración|5:Arrepentimiento|6:Cruz|7:Celeb
 const POPULAR=[40,2,3,50,26,19,39,36,84,126,146,1];
 const DEFAULT_CULTOS=[['mie','Miércoles'],['jov','Jóvenes IRD'],['sab','Sábado'],['dom','Domingo'],['esp','Especial']].map(([id,name])=>({id,name,songs:[]}));
 
-const $=id=>document.getElementById(id);
+
 const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 const fs=sec=>sec==null?'':fmt(sec*1000);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
