@@ -306,7 +306,7 @@ footer a{color:var(--hi)}
 </dialog>
 
 <script>if(!Object.fromEntries)Object.fromEntries=function(a){var o={};Array.from(a).forEach(function(p){o[p[0]]=p[1]});return o};if(![].at)Array.prototype.at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]};
-{
+(function(){
 // Dirección del Worker de Cloudflare (sin barra al final). Vacía = solo canciones guardadas.
 const API_DEFAULT='https://click-ird.carh-blandonm.workers.dev';
 const KEY='crono-canciones-v1',KCAT='crono-catalogo-v1',KCUL='crono-cultos-v1';
@@ -884,7 +884,7 @@ if(saved&&Array.isArray(saved.songs))st={sel:null,cur:null,plan:null,...saved};
 setBpm(130);setSig(4);renderSounds();
 renderHist();renderCultos();renderRes();keepAwake();renderSync();sync();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+})();
 </script>
 </body>
 </html>
