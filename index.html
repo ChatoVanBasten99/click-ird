@@ -486,8 +486,9 @@ function tick(){
   $('pause').hidden=!(run&&c&&seqs[c.u]);
   $('pause').textContent=useA&&!ae.paused?'Pausa':'▶ Reproducir';
   const ref=useA?Math.floor(ae.duration):(run?(c&&c.d):(s&&s.d)),rem=$('rem'),bar=$('bar');
-  bar.classList.toggle('seek',useA);$('seekB').hidden=!useA;
-  if(useA){const pos=seekDrag!=null?seekDrag*ae.duration:ae.currentTime,left=Math.max(0,Math.ceil(ae.duration-pos));rem.textContent=(seekDrag!=null?'Ir a ':'Faltan ')+(seekDrag!=null?fs(Math.floor(pos)):fs(left)+' de '+fs(ref));rem.classList.remove('over');bar.hidden=false;$('barI').style.width=Math.min(100,pos/ae.duration*100)+'%';$('seekT').textContent=fs(Math.floor(pos))+' / '+fs(ref)}
+  const live=useA&&!ae.ended&&(seekDrag!=null||ae.currentTime<ae.duration-.3);   // la rueda solo mientras la secuencia está en curso
+  bar.classList.toggle('seek',!!live);$('seekB').hidden=!live;
+  if(live){const pos=seekDrag!=null?seekDrag*ae.duration:ae.currentTime,left=Math.max(0,Math.ceil(ae.duration-pos));rem.textContent=(seekDrag!=null?'Ir a ':'Faltan ')+(seekDrag!=null?fs(Math.floor(pos)):fs(left)+' de '+fs(ref));rem.classList.remove('over');bar.hidden=false;$('barI').style.width=Math.min(100,pos/ae.duration*100)+'%';$('seekT').textContent=fs(Math.floor(pos))+' / '+fs(ref)}
   else if(ref!=null){const left=ref-Math.floor(el/1000);rem.textContent=run?(left>=0?'Faltan '+fs(left)+' de '+fs(ref):'+'+fs(-left)+' sobre '+fs(ref)):'Dura '+fs(ref);rem.classList.toggle('over',run&&left<0);bar.hidden=!run;$('barI').style.width=Math.min(100,el/10/ref)+'%'}
   else{rem.textContent='';bar.hidden=true}
   $('next').hidden=!run;$('cancel').hidden=!run;
