@@ -83,7 +83,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .bar.seek{height:12px;border-radius:6px;margin-top:18px;overflow:visible;position:relative;touch-action:none;cursor:pointer}
 .bar.seek::before{content:"";position:absolute;left:-8px;right:-8px;top:-16px;bottom:-16px}
 .bar.seek i{position:relative;border-radius:6px}
-.bar.seek i::after{content:"";position:absolute;right:-11px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--hi);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.bar b{display:none}
+.bar.seek{transform:translateZ(0)}
+.bar.seek b{display:block;position:absolute;left:0;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--hi);box-shadow:0 1px 4px rgba(0,0,0,.4);will-change:transform;pointer-events:none}
 .seekb{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
 .seekb[hidden]{display:none}
 .seekb button{min-height:40px;padding:0 16px;border-radius:20px;border:0;background:rgba(0,0,0,.2);color:var(--hi);font:700 15px Archivo,sans-serif;cursor:pointer}
@@ -218,7 +220,7 @@ footer a{color:var(--hi)}
         <div><div id="clock">0:00</div><div id="rem"></div></div>
         <button id="big">Empezar</button>
       </div>
-      <div class="bar" id="bar" hidden><i id="barI"></i></div>
+      <div class="bar" id="bar" hidden><i id="barI"></i><b id="barK"></b></div>
       <div class="seekb" id="seekB" hidden><button data-seek="-10" aria-label="Regresar 10 segundos">« 10 s</button><span id="seekT"></span><button data-seek="10" aria-label="Adelantar 10 segundos">10 s »</button></div>
       <div class="row" style="margin-top:10px">
         <button class="ghost" id="next" hidden>Siguiente canción</button>
@@ -488,7 +490,7 @@ function tick(){
   const ref=useA?Math.floor(ae.duration):(run?(c&&c.d):(s&&s.d)),rem=$('rem'),bar=$('bar');
   const live=useA&&!ae.ended&&(seekDrag!=null||ae.currentTime<ae.duration-.3);   // la rueda solo mientras la secuencia está en curso
   bar.classList.toggle('seek',!!live);$('seekB').hidden=!live;
-  if(live){const pos=seekDrag!=null?seekDrag*ae.duration:ae.currentTime,left=Math.max(0,Math.ceil(ae.duration-pos));rem.textContent=(seekDrag!=null?'Ir a ':'Faltan ')+(seekDrag!=null?fs(Math.floor(pos)):fs(left)+' de '+fs(ref));rem.classList.remove('over');bar.hidden=false;$('barI').style.width=Math.min(100,pos/ae.duration*100)+'%';$('seekT').textContent=fs(Math.floor(pos))+' / '+fs(ref)}
+  if(live){const pos=seekDrag!=null?seekDrag*ae.duration:ae.currentTime,left=Math.max(0,Math.ceil(ae.duration-pos));rem.textContent=(seekDrag!=null?'Ir a ':'Faltan ')+(seekDrag!=null?fs(Math.floor(pos)):fs(left)+' de '+fs(ref));rem.classList.remove('over');bar.hidden=false;const fr=Math.min(1,pos/ae.duration),wd=(fr*100).toFixed(2)+'%',kx='translateX('+Math.round(fr*bar.clientWidth)+'px)';if($('barI').style.width!==wd)$('barI').style.width=wd;if($('barK').style.transform!==kx)$('barK').style.transform=kx;$('seekT').textContent=fs(Math.floor(pos))+' / '+fs(ref)}
   else if(ref!=null){const left=ref-Math.floor(el/1000);rem.textContent=run?(left>=0?'Faltan '+fs(left)+' de '+fs(ref):'+'+fs(-left)+' sobre '+fs(ref)):'Dura '+fs(ref);rem.classList.toggle('over',run&&left<0);bar.hidden=!run;$('barI').style.width=Math.min(100,el/10/ref)+'%'}
   else{rem.textContent='';bar.hidden=true}
   $('next').hidden=!run;$('cancel').hidden=!run;
