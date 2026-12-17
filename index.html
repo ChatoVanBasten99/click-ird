@@ -303,7 +303,7 @@ footer a{color:var(--hi)}
   <div class="row"><button class="primary" id="dSongOk">Listo</button></div>
 </dialog>
 
-<script>
+<script>if(!Object.fromEntries)Object.fromEntries=function(a){var o={};Array.from(a).forEach(function(p){o[p[0]]=p[1]});return o};if(![].at)Array.prototype.at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]};
 {
 // Dirección del Worker de Cloudflare (sin barra al final). Vacía = solo canciones guardadas.
 const API_DEFAULT='https://click-ird.carh-blandonm.workers.dev';
@@ -316,9 +316,9 @@ const DEFAULT_CULTOS=[['mie','Miércoles'],['jov','Jóvenes IRD'],['sab','Sábad
 const $=id=>document.getElementById(id);
 const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 const fs=sec=>sec==null?'':fmt(sec*1000);
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const API=(()=>{try{const p=new URLSearchParams(location.search).get('api');if(p)localStorage.setItem('crono-api',p);return (p||localStorage.getItem('crono-api')||API_DEFAULT).replace(/\/$/,'')}catch(e){return API_DEFAULT}})();
 
@@ -346,7 +346,7 @@ function stampC(){
 const save=()=>put(KEY,st),saveC=()=>{stampC();put(KCUL,cultos);syncSoon()};
 const info=s=>{if(!s)return s;const i={...s,...(cat[s.u]||{})};const q=seqs[i.u];if(q&&q.dur)i.d=Math.floor(q.dur);return i};
 const remember=s=>{if(!s||!s.u)return s;const c={...s};delete c.busy;cat[s.u]={...(cat[s.u]||{}),...Object.fromEntries(Object.entries(c).filter(([,v])=>v!=null&&v!==''))};put(KCAT,cat);return cat[s.u]};
-const slim=s=>{const i=info(s);return{u:i.u,t:i.t,a:i.a||'',d:i.d??null,k:i.k||'',bpm:i.bpm??null,c:i.c||''}};
+const slim=s=>{const i=info(s);return{u:i.u,t:i.t,a:i.a||'',d:i.d==null?null:i.d,k:i.k||'',bpm:i.bpm==null?null:i.bpm,c:i.c||''}};
 const meta=s=>[s.a,s.k,s.bpm?s.bpm+' BPM':''].filter(Boolean).map(esc).join(' · ');
 const anyRunning=()=>playing||!!st.start||seqOn();
 const keepAwake=async()=>{try{const on=anyRunning();if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){await lock.release();lock=null}}catch(e){}};
@@ -423,7 +423,7 @@ function renderBeats(){const p=pat();$('beats').innerHTML=p.map((l,i)=>`<div cla
   <div class="lv l${l}" aria-hidden="true">${[2,1,0].map(k=>`<i class="${l>=k?'f':''}"></i>`).join('')}</div>
   <button data-ldn="${i}" aria-label="Bajar acento del tiempo ${i+1} (${LNAME[l]})"${l<=0?' disabled':''}>▼</button></div>`).join('')}
 function stepBeat(i,d){const p=pat().slice();const n=Math.max(0,Math.min(LMAX,p[i]+d));if(n===p[i])return;p[i]=n;accPat[sig]=p;put('crono-acento-v4',accPat);
-  const on=$('beats').children[i]?.classList.contains('on');renderBeats();if(on)$('beats').children[i].classList.add('on');
+  const on=$('beats').children[i]&&$('beats').children[i].classList.contains('on');renderBeats();if(on)$('beats').children[i].classList.add('on');
   if(!playing){getAc();ac.resume().catch(()=>{});loadIrd().then(()=>playLevel(ac.currentTime+.03,n))}}
 async function togglePlay(){
   if(playing){playing=false;clearInterval(schedId);marks=[];renderBeats()}
@@ -459,7 +459,7 @@ function tick(){
   const pos=!culto?null:run?st.plan.ci:(s?st.plan.i:null);
   $('tStatus').textContent=culto?(st.plan.run?'▶ ':'')+culto.name+(pos!=null?` · ${pos+1} de ${culto.songs.length}`:''):'';
   const up=$('up');
-  if(run)up.innerHTML=`Sonando: <b>${esc(label(c))}</b>${c?.a?' · '+esc(c.a):''}${s?`<br>Después: ${esc(s.t)}`:''}`;
+  if(run)up.innerHTML=`Sonando: <b>${esc(label(c))}</b>${c&&c.a?' · '+esc(c.a):''}${s?`<br>Después: ${esc(s.t)}`:''}`;
   else if(s)up.innerHTML=`Lista: <b>${esc(s.t)}</b>${s.a?' · '+esc(s.a):''}`;
   else up.textContent=st.songs.length?'Última: '+st.songs.at(-1).name+' · '+fmt(st.songs.at(-1).ms):'Elija una canción en Cultos o Canciones, o empiece sin nombre.';
   const ae=P[act].el,useA=run&&c&&seqs[c.u]&&ae.duration>0&&P[act].id===seqs[c.u].id;
@@ -468,7 +468,7 @@ function tick(){
   if(sq)$('seqInfo').innerHTML=`<b>♪ Secuencia</b> · ${esc(sq.name)} · el click viene en la secuencia`;
   $('pause').hidden=!(run&&c&&seqs[c.u]);
   $('pause').textContent=useA&&!ae.paused?'Pausa':'▶ Reproducir';
-  const ref=useA?Math.floor(ae.duration):(run?c?.d:s?.d),rem=$('rem'),bar=$('bar');
+  const ref=useA?Math.floor(ae.duration):(run?(c&&c.d):(s&&s.d)),rem=$('rem'),bar=$('bar');
   if(useA){const left=Math.max(0,Math.ceil(ae.duration-ae.currentTime));rem.textContent='Faltan '+fs(left)+' de '+fs(ref);rem.classList.remove('over');bar.hidden=false;$('barI').style.width=Math.min(100,ae.currentTime/ae.duration*100)+'%'}
   else if(ref!=null){const left=ref-Math.floor(el/1000);rem.textContent=run?(left>=0?'Faltan '+fs(left)+' de '+fs(ref):'+'+fs(-left)+' sobre '+fs(ref)):'Dura '+fs(ref);rem.classList.toggle('over',run&&left<0);bar.hidden=!run;$('barI').style.width=Math.min(100,el/10/ref)+'%'}
   else{rem.textContent='';bar.hidden=true}
@@ -486,7 +486,7 @@ function renderHist(){
 function finish(){
   stopSeq();
   const c=info(st.cur);
-  st.songs.push({id:Date.now().toString(36),name:label(c),artist:c?.a||'',ref:c?.d??null,u:c?.u||'',ms:Date.now()-st.start,at:st.start});
+  st.songs.push({id:Date.now().toString(36),name:label(c),artist:(c&&c.a)||'',ref:c&&c.d!=null?c.d:null,u:(c&&c.u)||'',ms:Date.now()-st.start,at:st.start});
   st.start=null;st.cur=null;
   if(st.plan&&st.plan.run&&playing)togglePlay();   // en "Tocar en orden" el click para entre canciones
   if(st.sel)useSongTempo(info(st.sel));
@@ -709,7 +709,7 @@ function applyTeam(d){
   const map=new Map(cultos.map(c=>[c.id,c]));
   for(const c of Object.values(d.cultos||{})){const l=map.get(c.id);if(!l||(l.m||0)<(c.m||0)){map.set(c.id,c);cc=true}}
   for(const [id,m] of Object.entries(gone)){const l=map.get(id);if(l&&(l.m||0)<=m){map.delete(id);cc=true}}
-  if(cc){cultos=[...map.values()].sort((x,y)=>(x.o??0)-(y.o??0));cSnap=Object.fromEntries(cultos.map(c=>[c.id,cKey(c)]));put(KCUL,cultos);
+  if(cc){cultos=[...map.values()].sort((x,y)=>(x.o||0)-(y.o||0));cSnap=Object.fromEntries(cultos.map(c=>[c.id,cKey(c)]));put(KCUL,cultos);
     if(openCulto&&!cultos.some(c=>c.id===openCulto))openCulto=null}
   if(sc||cc){renderCultos();renderRes();if($('dSong').open)renderSheet();tick()}
 }
