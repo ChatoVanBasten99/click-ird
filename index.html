@@ -68,19 +68,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 #play.run{background:var(--on);color:var(--hi)}
 #play:focus-visible{outline:4px solid var(--hi);outline-offset:6px}
 
-#timer .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
-#up{font-size:15px;color:var(--soft);margin:0}
-#up b{color:var(--ink)}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:6px}
-#clock{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-#rem{font-size:15px;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums;min-height:1.4em}
-#rem.over{color:var(--acc)}
-#big{min-height:56px;padding:0 22px;border-radius:16px;border:0;background:var(--acc);color:var(--hi);font:800 17px Archivo,sans-serif;cursor:pointer;touch-action:manipulation}
-#big.run{background:var(--on);color:var(--hi)}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;width:0;background:var(--acc)}
 .bar[hidden]{display:none}
-.bar.seek{height:12px;border-radius:6px;margin-top:18px;overflow:visible;position:relative;touch-action:none;cursor:pointer}
+.bar.seek{height:12px;border-radius:6px;overflow:visible;position:relative;touch-action:none;cursor:pointer}
 .bar.seek::before{content:"";position:absolute;left:-8px;right:-8px;top:-16px;bottom:-16px}
 .bar.seek i{position:relative;border-radius:6px}
 .bar b{display:none}
@@ -100,15 +91,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .syncb.err{color:var(--acc)}
 .link{min-height:44px;min-width:44px;border:0;background:none;color:var(--soft);font:600 15px Archivo,sans-serif;cursor:pointer;border-radius:10px;padding:0 8px}
 ol{list-style:none;margin:0;padding:0}
-#hist li{display:grid;grid-template-columns:2em minmax(0,1fr) auto 44px;align-items:center;gap:6px;border-top:1px solid var(--line);padding:2px 0}
 .n{color:var(--soft);font-variant-numeric:tabular-nums}
-#hist input{font:16px Archivo,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:8px;padding:6px 4px 0;width:100%}
-#hist small{display:block;font-size:13px;color:var(--soft);padding:0 4px 6px}
-#hist small em{font-style:normal;font-weight:700;color:var(--acc)}
 .d{font-weight:800;font-variant-numeric:tabular-nums}
 .x{min-height:44px;min-width:44px;border:0;background:none;color:var(--soft);font-size:17px;cursor:pointer;border-radius:10px}
-.sum{display:flex;gap:18px;margin-top:8px;border-top:2px solid var(--ink);padding-top:8px;font-size:14px;color:var(--soft)}
-.sum b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums;margin-right:4px}
 .empty{color:var(--soft);margin:8px 0 4px}
 
 /* Cultos */
@@ -121,9 +106,6 @@ ol{list-style:none;margin:0;padding:0}
 .back{min-height:44px;border:0;background:none;color:var(--hi);font:700 16px Archivo,sans-serif;cursor:pointer;padding:0;display:flex;align-items:center;gap:4px}
 .sq{min-height:44px;min-width:38px;border:0;background:none;color:var(--soft);font-size:19px;cursor:pointer;border-radius:8px}
 .sq.on{color:var(--acc)}
-#seqInfo{margin:6px 0 0;font-size:14px;color:var(--soft)}
-#seqInfo b{color:var(--acc)}
-#seqInfo[hidden]{display:none}
 #cSongs li{display:grid;grid-template-columns:2em minmax(0,1fr) auto auto auto;align-items:center;gap:4px;border-top:1px solid var(--line)}
 .pick{display:block;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:9px 2px;cursor:pointer;min-height:52px;border-radius:8px;width:100%}
 .pick b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -156,6 +138,9 @@ li.now{background:#33302f;border-radius:10px}
 #state{font-size:13px;color:var(--soft);margin:8px 2px 0;min-height:1.2em}
 .grp{font-size:13px;font-weight:700;color:var(--soft);margin:10px 2px 2px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto 48px;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.pick span b{display:inline;color:var(--ink)}
+.bpmr{text-align:right;line-height:1.05}
+.bpmr small{display:block;font-size:11px;font-weight:600;color:var(--soft)}
 .dur.wait{color:var(--soft);font-weight:400}
 .add{min-height:44px;min-width:44px;border:0;border-radius:12px;background:var(--line);color:var(--ink);font:700 20px Archivo,sans-serif;cursor:pointer}
 .add.in{background:var(--acc);color:var(--hi)}
@@ -190,6 +175,54 @@ dialog input{box-sizing:border-box;width:100%;font:16px Archivo,sans-serif;color
 footer{font-size:13px;color:rgba(255,255,255,.85);text-align:center}
 footer a{color:var(--hi)}
 @media(prefers-reduced-motion:reduce){#play{transition:none}}
+/* Click: todo en una sola pantalla */
+#t-click{margin-bottom:-14px;--navh:calc(70px + env(safe-area-inset-bottom));--gap:8px;--bth:28px;--pl:76px}
+#stage{display:flex;flex-direction:column;gap:var(--gap);min-height:calc(100vh - var(--navh) - max(14px,env(safe-area-inset-top)) - 8px);min-height:calc(100dvh - var(--navh) - max(14px,env(safe-area-inset-top)) - 8px)}
+#stage header{min-height:26px;align-items:center;font-size:14px}
+#stage h1.brand img{height:24px}
+#tStatus{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;color:var(--soft);text-align:right}
+#timer{padding:10px 14px}
+#up{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink);font:800 20px/1.25 Archivo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#up:disabled{cursor:default;color:var(--soft);font-size:16px}
+#upS{margin:0;font-size:14px;line-height:1.35;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1.35em}
+#upS b{color:var(--ink)}
+#upS em{font-style:normal;color:#d98c82;font-weight:700}
+#upN{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1.35em}
+#upN b{color:var(--ink)}
+#rem{font-size:13px;font-weight:700;color:var(--soft);text-align:center;font-variant-numeric:tabular-nums}
+#rem[hidden]{display:none}
+.seekr{display:flex;align-items:center;gap:18px;min-height:14px}
+.seekr .bar,.seekr .bar.seek{flex:1;margin:0}
+.seekr button{display:none;min-height:38px;min-width:54px;border:0;border-radius:19px;background:rgba(0,0,0,.25);color:var(--hi);font:700 13px Archivo,sans-serif;cursor:pointer;touch-action:manipulation}
+.seekr.live{margin-top:4px}
+.seekr.live button{display:block}
+#metro{flex:1;align-content:space-evenly;gap:var(--gap);padding:0;grid-template-columns:minmax(0,1fr)}
+.bt{padding:0}
+.bt button{min-height:var(--bth);font-size:13px}
+.lv{gap:3px;padding:0;width:26px}
+.lv i{height:6px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(116px,2.3fr) repeat(2,minmax(0,1fr));gap:6px}
+.steps button{min-height:44px;border-width:1.5px;border-radius:12px;font-size:16px;padding:0}
+.bpm{grid-row:1/3;grid-column:3;display:grid;place-items:center;align-content:center;gap:2px}
+#bpmV{font-size:clamp(54px,16.5vw,76px)}
+#bpmV.lg{font-size:clamp(32px,10vw,44px)}
+.bpm small{font-size:14px}
+.opts{display:flex;justify-content:space-between;gap:10px;width:100%}
+.opts .sig{gap:4px}
+.opts .sig button{min-width:48px;min-height:38px;padding:0 6px}
+#sub button{font-size:19px;line-height:1}
+.snd{width:100%;padding:0}
+.snd button{min-height:36px;padding:0 12px}
+.trans{display:flex;align-items:center;justify-content:center;gap:26px;padding-bottom:4px}
+#play{width:var(--pl);box-shadow:0 4px 0 rgba(0,0,0,.22)}
+#play:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+#play svg{width:38px;height:38px}
+.skip{width:60px;height:60px;border-radius:50%;border:0;background:var(--line);color:var(--hi);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.skip svg{width:30px;height:30px}
+.skip:active{background:var(--hi);color:var(--bg)}
+.skip:disabled{opacity:.3;cursor:default}
+@media(max-height:660px){#t-click{--gap:6px;--bth:24px;--pl:62px}.steps button{min-height:38px}#timer{padding:7px 12px}.snd button,.opts .sig button{min-height:34px}.skip{width:52px;height:52px}}
+@media(min-height:780px){#t-click{--gap:12px;--bth:34px;--pl:104px}#play svg{width:50px;height:50px}.steps button{min-height:52px}.skip{width:68px;height:68px}}
 </style>
 </head>
 <body>
@@ -198,45 +231,33 @@ footer a{color:var(--hi)}
 <main>
   <!-- ============ CLICK ============ -->
   <div class="tab" id="t-click">
-    <header><h1 class="brand"><img src="logo.png" alt="IRD" width="37" height="34">Click</h1><span id="tot">Total 0:00</span></header>
-    <div id="metro">
-      <div id="beats" aria-label="Acento de cada tiempo"></div>
-      <div class="bpm"><span id="bpmV">130</span><small>BPM</small></div>
-      <div class="steps" id="steps">
-        <button data-step="-10">−10</button><button data-step="-5">−5</button><button data-step="-2">−2</button><button data-step="-1">−1</button>
-        <button class="up" data-step="1">+1</button><button class="up" data-step="2">+2</button><button class="up" data-step="5">+5</button><button class="up" data-step="10">+10</button>
+    <div id="stage">
+      <header><h1 class="brand"><img src="logo.png" alt="IRD" width="26" height="24"></h1><span id="tStatus"></span></header>
+      <section class="card" id="timer">
+        <button id="up"></button>
+        <p id="upS"></p>
+        <p id="upN"></p>
+        <div class="seekr" id="seekB"><button data-seek="-10" aria-label="Regresar 10 segundos">−10 s</button><div class="bar" id="bar" hidden><i id="barI"></i><b id="barK"></b></div><button data-seek="10" aria-label="Adelantar 10 segundos">+10 s</button></div>
+        <div id="rem" hidden></div>
+      </section>
+      <div id="metro">
+        <div id="beats" aria-label="Acento de cada tiempo"></div>
+        <div class="steps" id="steps">
+          <button data-step="-10">−10</button><button data-step="-5">−5</button><div class="bpm"><span id="bpmV">130</span><small>BPM</small></div><button class="up" data-step="5">+5</button><button class="up" data-step="10">+10</button>
+          <button data-step="-2">−2</button><button data-step="-1">−1</button><button class="up" data-step="1">+1</button><button class="up" data-step="2">+2</button>
+        </div>
+        <div class="opts">
+          <div class="sig" id="sig" aria-label="Compás"><button data-sig="4">4/4</button><button data-sig="3">3/4</button><button data-sig="6">6/8</button></div>
+          <div class="sig" id="sub" aria-label="Subdivisión"><button data-sub="1" aria-label="Negras">♩</button><button data-sub="2" aria-label="Corcheas">♫</button><button data-sub="4" aria-label="Semicorcheas">♬</button></div>
+        </div>
+        <div class="snd" id="snd" aria-label="Sonido del click"></div>
       </div>
-      <div class="sig" id="sig" aria-label="Compás"><button data-sig="4">4/4</button><button data-sig="3">3/4</button><button data-sig="6">6/8</button></div>
-      <div class="sig subs" id="sub" aria-label="Subdivisión"><button data-sub="1">♩ Negras</button><button data-sub="2">♫ Corcheas</button><button data-sub="4">♬ Semicorcheas</button></div>
-      <div class="snd" id="snd" aria-label="Sonido del click"></div>
-      <button id="play" aria-label="Iniciar click"><svg viewBox="0 0 24 24" fill="currentColor"><path id="playIco" d="M8 5v14l11-7z"/></svg></button>
+      <div class="trans">
+        <button class="skip" id="prev" aria-label="Canción anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.6v14H6zM19 5v14L9.4 12z"/></svg></button>
+        <button id="play" aria-label="Iniciar click"><svg viewBox="0 0 24 24" fill="currentColor"><path id="playIco" d="M8 5v14l11-7z"/></svg></button>
+        <button class="skip" id="next" aria-label="Canción siguiente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.4 5H18v14h-2.6zM5 5l9.6 7L5 19z"/></svg></button>
+      </div>
     </div>
-
-    <section class="card" id="timer">
-      <div class="hd"><h2>Cronómetro</h2><span class="link" id="tStatus"></span></div>
-      <p id="up"></p>
-      <p id="seqInfo" hidden></p>
-      <div class="trow">
-        <div><div id="clock">0:00</div><div id="rem"></div></div>
-        <button id="big">Empezar</button>
-      </div>
-      <div class="bar" id="bar" hidden><i id="barI"></i><b id="barK"></b></div>
-      <div class="seekb" id="seekB" hidden><button data-seek="-10" aria-label="Regresar 10 segundos">« 10 s</button><span id="seekT"></span><button data-seek="10" aria-label="Adelantar 10 segundos">10 s »</button></div>
-      <div class="row" style="margin-top:10px">
-        <button class="ghost" id="next" hidden>Siguiente canción</button>
-        <button class="ghost" id="pause" hidden>Pausa</button>
-        <button class="ghost" id="cancel" hidden>Descartar</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="hd" style="display:flex;justify-content:space-between;align-items:center"><h2>Tocadas hoy</h2>
-        <div><button class="link" id="copy">Copiar</button><button class="link" id="clear">Borrar</button></div>
-      </div>
-      <ol id="hist"></ol>
-      <p class="empty" id="hEmpty">Aquí quedan las canciones que cronometre.</p>
-      <div class="sum"><span><b id="sN">0</b>canciones</span><span><b id="sT">0:00</b>total</span></div>
-    </section>
   </div>
 
   <!-- ============ CULTOS ============ -->
@@ -308,7 +329,6 @@ footer a{color:var(--hi)}
   <label class="fl" for="eA">Artista</label><input id="eA" maxlength="60" autocomplete="off" placeholder="Opcional">
   <div class="two">
     <div><label class="fl" for="eB">Tempo (BPM)</label><input id="eB" inputmode="decimal" autocomplete="off" placeholder="130"></div>
-    <div><label class="fl" for="eD">Duración</label><input id="eD" inputmode="numeric" autocomplete="off" placeholder="4:30"></div>
   </div>
   <span class="fl">Compás</span><div class="sig" id="eC"><button data-c="4/4">4/4</button><button data-c="3/4">3/4</button><button data-c="6/8">6/8</button></div>
   <span class="fl">Subdivisión del click</span><div class="sig subs" id="eS"><button data-s="1">♩ Negras</button><button data-s="2">♫ Corcheas</button><button data-s="4">♬ Semicorch.</button></div>
@@ -339,7 +359,7 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==nul
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const API=(()=>{try{const p=new URLSearchParams(location.search).get('api');if(p)localStorage.setItem('crono-api',p);return (p||localStorage.getItem('crono-api')||API_DEFAULT).replace(/\/$/,'')}catch(e){return API_DEFAULT}})();
 
-let st={songs:[],start:null,sel:null,cur:null,plan:null};
+let st={start:null,sel:null,cur:null,plan:null};
 let cat=load(KCAT,{});
 let seqs=load('crono-seq-v1',{});   // u -> {id,name,size,dur}: secuencia MP3 guardada en el teléfono
 let cultos=load(KCUL,null);if(!Array.isArray(cultos))cultos=DEFAULT_CULTOS;
@@ -364,13 +384,14 @@ const save=()=>put(KEY,st),saveC=()=>{stampC();put(KCUL,cultos);syncSoon()};
 const info=s=>{if(!s)return s;const i={...s,...(cat[s.u]||{})};const q=seqs[i.u];if(q&&q.dur)i.d=Math.floor(q.dur);return i};
 const remember=s=>{if(!s||!s.u)return s;const c={...s};delete c.busy;cat[s.u]={...(cat[s.u]||{}),...Object.fromEntries(Object.entries(c).filter(([,v])=>v!=null&&v!==''))};put(KCAT,cat);return cat[s.u]};
 const slim=s=>{const i=info(s);return{u:i.u,t:i.t,a:i.a||'',d:i.d==null?null:i.d,k:i.k||'',bpm:i.bpm==null?null:i.bpm,c:i.c||'',sub:i.sub||1}};
-const meta=s=>[s.a,s.k,s.bpm?s.bpm+' BPM':''].filter(Boolean).map(esc).join(' · ');
+const bt=s=>s&&s.bpm?String(s.bpm).replace('.',',')+' BPM':'';
+const meta=s=>[s.a,s.k].filter(Boolean).map(esc).join(' · ');
 const anyRunning=()=>playing||!!st.start||seqOn();
 const keepAwake=async()=>{try{const on=anyRunning();if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){await lock.release();lock=null}}catch(e){}};
 function toast(t,data){undoData=data;$('msgT').textContent=t;$('undo').hidden=!data;$('msg').hidden=false;clearTimeout(msgTimer);msgTimer=setTimeout(()=>{$('msg').hidden=true;undoData=null},data?6000:2200)}
 
 /* ================= CLICK (metrónomo) ================= */
-let ac=null,playing=false,nextT=0,beat=0,schedId=0,marks=[];
+let ac=null,playing=false,starting=0,playN=0,nextT=0,beat=0,schedId=0,marks=[];
 /* Sonidos del click: todos generados aquí mismo, sin archivos. lvl 2 = primer tiempo, 1 = acento secundario, 0 = normal */
 /* Sonido IRD: click recortado de una secuencia (alto = golpe agudo, medio = golpe grave, bajo = golpe grave más bajo) */
 const IRD_WAV=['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vf+//8X/yf/P/9f/4P/o/+//8v/z//P/9P/2//X/9f/0//T/9v/5//z/AAAFAA0AFgAcACAAJAApAC0AKwAqACYAIAAbABcAEAAJAAIA///6//n/9//z//L/8v/y//L/9v/6//j/+////wAABAAFAAQAAwABAP7//f/6//T/7//n/+D/2//Z/9X/1f/W/9b/3P/i/+X/6f/u//L/9P/0//b/+f/4//f/+f/5//n/+v/9//7/AAADAAYADgAUABYAFgAaACAAIQAjACMAHwAcABcAEQALAAQA/v/3/+//6v/m/+T/5f/l/+f/6//y//b/+f8AAAIAAwAFAAQAAAD9//r/9P/q/+P/3P/W/9P/0P/O/83/zv/Q/9P/1f/Y/9z/4P/m/+7/9v/9/wgAEgAaACQALAAvADQAOAA6ADcANgAyAC0AKAAfABoAFwAUABAAEAAQAAwADAAJAAQAAwD9//P/6v/i/9r/1P/M/8b/wv++/77/wP/D/8n/z//T/97/5v/p//D/9v/4//n//P/9////AAD//wAAAQD/////AAACAAIAAAACAAIAAAACAAQABQAHAAkACwAPABMAFgAYABkAGwAcABoAFgAUABQAEQAPAAwABwAEAAEA/P/2/+//6f/f/9X/zv/J/8P/vv+6/7r/uv+8/8H/xP/H/83/0v/Z/+D/5v/t//b///8HABMAHgAmAC4ANQA6ADwAPQA5ADIALwApAB8AFgAOAAcA/v/7//f/9v/2//f/+f/6//v/+//8//n/9//2//T/8f/v/+//8P/y//H/8v/1//b/9f/1//H/7P/l/+D/3P/W/9T/0//T/9f/2//g/+n/7v/x//r//v///wMAAwAEAAUABAAEAAcACQALAA4AEAATABYAGgAcAB0AHQAdAB0AHQAaABgAFwAUAA4ACgAJAAUA///+//v/+P/2//P/7v/p/+T/4v/h/+D/4P/j/+b/6f/r/+//8P/w//P/8v/y//H/7v/q/+r/6f/l/+b/5//m/+j/6f/r/+//8v/z//T/9f/3//n/+v/7//7/AQAGAAwAEwAbACMAKAAsAC8AMAAxADEAMAAqACUAJQAfABoAFgAOAAUA/P/z/+r/4P/V/8v/wv+7/7j/uP+4/7r/vv/H/8//1P/h/+7/9//8////AgAFAAYABQADAAIAAAD///3//f/7//n/+//7//v/AAADAAcACwANABAAEgAUABYAGAAYABkAHAAgACIAIAAdABgAEgALAAEA+v/0/+7/5//j/+L/3v/g/+L/4v/k/+P/4f/g/9//3P/b/9z/2v/c/+D/4v/m/+v/8P/1//n//v8EAAQABgAIAAkACwAKAAsACwALAA0ACwAJAAsADQANAAwADAANAAsABwAGAAMAAQAAAAAA/v8AAAIAAgAFAAkACgALAAoACAADAP//9//x/+//6P/k/+L/4f/h/+P/5//q/+//8P/t/+//8v/z//X/9//3//j/+f/5//v/+//5//b/8f/s/+z/6//m/+f/6//u//P/+P///wUACwAQABYAGgAcAB0AGwAaABgAFQARAAsACAABAPv/+v/4//b/8//y//T/9//4//n//P/7//j/+f/6//z//P/9/wAA//8AAAMAAQD///7//P/3//P/7f/p/+r/6P/m/+f/6P/p/+z/7v/v//H/8P/y//P/8v/y//T/9f/1//r//v/9/wEABgAKAA8AEwAWABoAHAAdAB8AHgAdAB0AGgAXABQAEQAOAAgAAwABAPv/9//0/+//6P/n/+j/4v/h/+D/3P/d/9//3//g/+L/4//n/+n/6f/q/+v/7P/w//L/+f/8//r/AQAEAAgADwAUABYAFwAaABsAHQAdABoAGQAWABEADAAGAP//+f/0/+7/6v/m/+T/4f/e/97/3v/h/+T/4//l/+n/6//t/+//8v/0//T/8//1//X/9P/1//b/9//5//7/AwAHAA0AFAAaAB0AIAAiACIAIgAgAB8AGwAXABIADAAGAP//+P/1//D/6f/o/+f/5f/m/+r/7v/y//X/+P/+/////v/////////+//3//v/6//f/+f/6//f/9P/y/+//6//r/+3/6//t/+//7//y//T/9v/5//v//v//////AgAGAAcABgAFAAYABwAGAAYABwAGAAcACQAJAAoACQAJAAgABwAGAAYABQADAAMAAQAAAP///f/6//n/9P/z//T/8v/x//L/8f/w//X/9P/z//T/9P/0//X/9v/2//X/9v/3//T/8f/v/+//7//v//D/8v/z//b/+P/4//v//v////7/AAACAAAAAgABAAEAAgACAAMAAgABAAMABQAFAAoADQAOABIAEgASABIAEwASABQAFQAVABQAEgAPAAsABQD8//T/6//j/9r/0//Q/87/zf/N/87/0v/V/9j/3//l/+n/7v/1//v/+//9//3//f////7//f/9////AAAAAAAA/f/+//////8AAAEAAwAEAAQABgAJAAkADQAQABMAFwAbACAAHgAeAB8AGQAUABEACwAEAP///f/5//b/8P/o/+b/4v/b/9X/0P/L/8f/xf/F/8n/zP/R/9n/4v/p//D/+f/+/wMACQALAA8AEgAUABUAFwAcABwAHQAdABwAHAAaABcAEwARAAwACQAIAAUABAAEAAMAAgACAAIAAQADAAMAAwAEAAEAAAAAAP//+//1//P/8f/s/+r/6f/o/+j/6P/q/+z/7f/u/+v/6P/m/+T/4//l/+b/5v/s/+7/8f/3//j/+v/9/////f/9//3//f///wAAAwAHAAwAEQAXABkAGwAhACIAIAAgAB4AGwAYABMAEAALAAUAAgD+//n/9f/z//L/8v/x/+//8f/v/+7/7//v//D/9P/1//X/+v/8//z//P/6//n/9v/w/+n/6P/i/93/3f/Z/9n/3P/e/+L/5//r//D/9f/4//z//v///wAA/////wQABwAKABMAGAAeACQAKAAsADEAMQAvACwAKAAlAB8AFwAPAAcAAQD7//L/6P/g/9v/2P/U/8//y//L/8r/y//Q/9P/2//k/+r/8v/5//3/AQAEAAEAAQAAAP7//P/5//f/9f/0//X/9f/2//v//v/+/wMACAAJAAgACwANAAwADQANAAwADAALAAsADQANAA0ADgAOAAwACwAJAAcAAgD9//r/9v/0//P/8v/x/+//7v/u/+z/6//o/+H/3P/V/83/yf/H/8b/xf/L/9H/2v/m/+7/+P8CAAsAEwAYABwAHwAiACAAIAAgAB8AHwAdAB4AGwAWABcAFQARABAADAAJAAUAAQD+//v/+//7//j/9//4//j/+P/5//v/+//6//n/9//1//L/7v/t/+n/6f/r/+n/7f/w//D/9P/3//f/9f/1//T/9P/z//L/8v/z//T/9P/1//X/+v/8////AgAFAAoAEAAWABoAHwAjACIAJAAmACIAHgAaABMACwADAP3/+f/z/+//7f/s/+v/7P/v//L/9//6//z///8AAAAA//////3/+v/5//f/8v/s/+n/6P/n/+b/5//s/+3/8P/0//f/+//8//r/+v/9//z/+v/7//z//v/+//7//v///wAAAQABAAIAAgADAAcADAAPABIAGAAfACQAJgApACkAJgAjACAAGgAPAAUA+//x/+z/5P/e/97/3v/e/9//4//n/+n/6//s/+7/7//v/+//8P/v//D/7//u/+//7f/r/+3/7//x//T/9v/3//r/+v/8//3//f/8////AAAAAAUABwALAA8AEAARABQAFwAWABYAGAAXABcAFwAXABgAFwAYABYAFAAVABIAEQASAAwABgAAAP3/9f/s/+b/4f/b/9X/0P/N/8v/y//J/8j/yf/J/8z/0P/U/9r/3//m/+3/8//5/wEABgALABEAFAAWABcAGgAYABUAGAAYABkAGQAXABcAGAAXABYAFgAUABIADgALAAgAAwD7//f/8f/t/+z/5v/i/+P/4v/g/97/3//h/+D/4f/k/+n/7P/u//H/9v/7////AwAGAAkADgASABQAFAAUABUAEwAOAAwACAAGAAYABQACAAAAAQD///3//P/4//b/9f/y//D/7//w//H/8f/x//H/8//0//P/9P/2//X/9P/z//H/8P/w/+//7//w//H/8//2//r/AAAEAAkADwAVABkAGgAcABwAHAAcABoAGQAZABcAFQAUABMADwALAAcAAgD///v/9v/x/+v/5//j/9//4P/h/97/4v/m/+j/6v/s/+//8P/z//T/9v/5//v//f/9/wAABAACAAQABgAGAAYABwAHAAcABAABAAIAAAD//wAA/////wEAAQABAAEAAQABAAIAAQD+//z/+//7//3//f///wEAAAABAAMABAAFAAUACAAHAAcACAAEAAMABAADAP///f/9//z//P/7//r/+v/4//b/9v/2//b/9//2//j/9//z//H/7f/o/+L/3//b/9v/3v/h/+f/7P/x//n/AwAJABAAGAAdACIAJgAnACgAJgAjAB8AHwAbABcAFAAQAA0ACwAIAAQA/v/7//n/8v/v/+3/6f/m/+P/4f/d/9j/2f/a/9n/3P/f/+H/4//m/+r/7//0//f/+v/7//3/AwAKAA4ADwAUABYAHAAgAB8AIQAfABwAGwAbABUAEwARAAkABwAEAAEA///9//n/9v/z/+//6v/j/97/2v/W/9L/0f/P/83/zv/O/9H/1f/Z/+D/6P/x//j/BQANABIAGgAgACMAJgAoACsAKwApACkAKQAoACYAIwAfABsAFAAPAAkAAwAAAPz/9//y/+3/6f/o/+f/5P/j/+X/5f/l/+L/4P/e/97/3//e/+L/5f/m/+n/6//u//H/9P/4//3/AQAIAA8AEwAaAB8AJAAkACQAJAAeABsAGQAWABMAEAAOABAAEgAQABAAEgAPAAwACgAIAAQA///6//T/7v/o/+H/2f/T/9H/0P/Q/8//zv/P/9H/0//W/9n/3P/f/+b/7//0//r/AgAGAA0AEwAXABoAHwAkACYAKQAoACcAJwAlACMAIgAeABsAGwAUABIAEAAKAAQAAAD8//X/8v/u/+f/5f/j/+L/4P/g/+P/5//o/+3/9f/1//b/+P/7//z/+v/5//r/+v/6//r/+v/7//z/+//7//7//v/9//3//f/+/wAAAAABAAAA////////AAACAAMABAAFAAcACQAJAAsADAAKAAgACgAKAAoACgAKAAcAAgAEAAEA+//7//f/8//x/+3/5//m/+T/3f/d/9r/1P/U/9T/1f/Y/97/4//m/+7/+P///wUACgASABoAHgAiACUAKwAuAC8AMAAwAC0AKgApACgAJAAdABYAEQAKAAQA/P/0/+r/4f/e/9j/0v/P/83/zv/P/9H/1P/c/+D/5f/q/+7/8//1//T/8f/x//H/8P/y//P/9P/1//b/+v8AAAIAAwAFAAcACQALAA0AEAATABMAEwATABQAFgAVABUAEwASABEADgAJAAYABAADAAQAAwACAAAAAAAAAAAA+//2//j/9P/t/+v/6v/p/+f/5v/k/+H/4P/e/+D/4v/j/+T/5v/p/+j/6//1//j//P8AAAMABAAFAAoADAAMAA4AEQAUABgAGQAbACAAIwAmACcAJgApACcAJQAlACIAGQAOAAYA///2/+v/4P/Z/9X/0P/N/87/zf/O/9T/1v/a/9//5P/o/+v/7v/x//n///8BAAcACwAOAA8AEgAVABEAEAAQAA4ADAAKAAYABQADAAEAAQAAAAAAAwADAAIAAwAEAAQAAwADAAMAAQAAAP7//f/8//n/+P/4//j/+P/6//z///8BAAEAAgADAAEAAAACAAEA//////7//v/9//3//f/6//j/9v/y/+//7P/s/+3/7v/v//L/9f/3//z/AQAFAAcACgANABAAEgARABMAEgASABMAFAATABIAEgARAA8ADAAJAAUAAQD6//L/7f/l/93/0v/L/8r/xv/C/8L/xf/L/8//1f/f/+j/8v/9/wUADQAUABoAHwAkACUAJAAlACUAIgAdABkAFQAPAAoABgABAAAAAAD///7//f///////v/+//3/+//4//P/7//u/+7/6//p/+r/6//r/+3/7//y//T/9P/2//f/+f/7//z///8AAAIABQAIAAgABQAFAAcABgAFAAMAAAD///3/+//6//r/+//8/wAAAgAEAAYACQAKAAkACwAIAAYACAAIAAcABQAEAAMABAABAP7//P/7//v/+//7//n/9v/1//L/7f/s/+r/5v/k/+T/5f/n/+r/7f/x//X/+P/+/wIABAAGAAoADgATABYAFwAaAB0AIAAjACIAIAAeABkAFAAQAAgAAQD7//X/7//s/+f/5P/j/+L/5v/p/+r/6//v//P/9v/7//3/AgAHAAkACwANAA4ADAALAAoABgAFAAUAAgAAAP3//P/8//b/9P/y/+z/7P/t/+r/6v/t//D/8f/2//r//v8BAAIABAAIAAkACAAIAAYABQAGAAQABQAHAAYABgAJAAsADQANAAwADAALAAkACAAIAAQAAQD///n/9//3//P/7//t/+3/7P/s/+7/7f/u//D/7//w//L/9P/0//b/+f/7//3/AAADAAUABgAHAAkACAAGAAcABQACAAIAAAD+//3//f/9//z///8AAAAAAQACAAIAAgABAAEAAgACAAEAAQABAAIAAgACAAMAAgABAAIAAQABAAIAAQD+//z//P/6//T/9P/y/+7/7v/t/+z/7f/u/+7/7//x//H/9P/1//b/+v/9////AgAGAAgACwANAA4ADwAPAA4ADQANAAsACAAFAAMAAwABAP7//P/+/////v/+/wAA/v/8//v/+//8//3//P///wAA/v////3/+//7//z/+v/0//T/9P/y//X/9P/z//X/+f/8//3/AAABAAAAAgABAAEAAQAAAAEAAgACAAQAAwADAAcABwAHAAgACQAHAAUACQAGAAEAAQD///3/+f/3//f/+P/5//n/+f/5//r/+v/6//n/+f/5//j/+f/4//n/+//9////AAACAAEAAAAAAAAAAAAAAP7//P/7//v//f/+//7/////////AAAAAAEAAgADAAUABAAEAAcABwAGAAUABgAGAAQABAACAAIAAAD+//7//f/7//r/+//4//j/+P/0//P/8f/w/+//8P/w//H/9P/2//f/9//4//r//P/8//z/AAAAAP//AgADAAUABgAHAAgACQAJAAkACAAJAAgABwAGAAYABwAEAAEAAAAAAP3/+v/4//j/9v/1//X/9P/1//X/9v/4//r/+f/4//j/9v/6//r/9//4//n/+v/7//z//v///wEAAgAEAAMAAwAGAAYABQAFAAUABgADAAIAAwACAAIAAgADAAEAAgAEAAMAAgACAAIAAgABAAAAAQACAAAA/v/9//z//f/8//z//P/6//j/9//1//X/8//x//H/8v/z//T/9P/1//n/+v/6//z//v/+//7//f///wIAAgAFAAcABwAKAAwADAAKAAwADAAKAAkABwAHAAYAAwD///7/+//1//P/7v/r/+r/6P/m/+f/6P/o/+3/7f/v//T/9v/5//3///8CAAUABAAIAAwACQAKAAsACwAKAAkACQAGAAQABAADAAIAAAAAAAEAAQD///7/AAD+//z//f/+//3//f/+//7//v///////v////////////7//P/9//3/+//7//v/+P/3//j/+v/5//b/9//3//X/9//4//n/+f/6//3//P///wEAAQACAAMAAwAEAAMAAgACAAIABAAFAAIAAAAAAAEAAQABAAIAAgACAAEAAgACAAAA//8AAAAA//8AAP///v/+//7//v/+//3/+//6//n/9//4//j/9//1//T/9P/z//T/9v/4//n/+v/7////AwAGAAcACAAKAAoACgAJAAgACAAJAAkABwAEAAMAAgAAAP///v/+//3//f/+//3//f/9//3//P/9///////+//7//v/9//3//f/9//3//f/7//r/+//6//n/+f/4//r/+v/6//v//f///wAAAgACAAIABAAEAAMAAgADAAMAAwADAAMAAwADAAMAAwACAAMAAgABAAAA/v/8//z//f/7//v/+//6//v/+//7//v/+//6//r//P/9//3//P///wEAAQACAAIAAgABAAIAAwABAAAA/////////v/8//v/+//8//z//P/8//v//P/+/////////wAAAAABAAEAAQABAAEAAAAAAAEAAQAAAP7/AAABAP///f/7//v//f/+//3//P/+//7///////7//v8AAAAAAAAAAP7//v/+//3//P/8//z//f/8//3//v/+//7//////wAAAQABAAEAAQACAAIAAAAAAAAAAAABAAAAAAAAAAAA//8AAP////////7//P/7//v/+//7//v/+v/7//3//f/9//3//f///wAA/////wAAAQAAAAEAAQACAAIAAQABAAIAAgACAAIAAgACAAIAAAAAAP////8AAAAA///+/////v/+//7//v/////////////////+/////////wAAAAABAAEAAAABAAEAAQACAAEAAAAAAAEAAAD//////////////////wAA///+/wAAAQAAAAAAAAAAAAEAAQAAAAAAAQAAAAEAAgABAAIAAgACAAEAAQADAAEAAQACAAEAAgACAAEAAQABAP///////////v/9//3//f/8//z//f/9//z//P/7//z//v/+//7//v/+//7/////////AAABAAAA//////////8AAAIAAQABAAEA//8AAAEAAQABAAEAAAABAAIAAgACAAIAAQABAAEAAQABAAEAAQABAAEAAQAAAAAAAAAAAP//////////AAAAAAAAAAD+//7/AAABAP//////////AAAAAAAA//////////8AAP////8AAAAAAAAAAAAAAAAAAP//AAAAAP7/////////AAAAAAAAAQABAAEAAQABAAAAAAAAAAEAAQABAAEAAQABAAEAAQABAAAAAAAAAAAAAAAAAAAA/////////////////////////f/9//7//v/+//7//f/8//z//f/8//z//P/8//z//P/8//3//v/+//7/////////AAAAAAAAAQABAAEAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEAAQAAAAEAAQAAAAAAAAAAAAAAAAABAAEAAQABAAEAAQABAAEAAAAAAAEAAAAAAAAAAAAAAP////8AAAAAAAABAAEAAQABAAEAAQAAAAAAAAAAAP//////////AAABAAAAAAABAAAAAAAAAP////////////8AAAAAAAABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAAAAAAAAAAAAAAEAAQD/////AAAAAAEAAQAAAAEAAQABAAEAAQABAAEAAAAAAAAAAAAAAAAAAAAAAP//////////AAAAAAAAAAAAAAEAAQAAAAEAAAABAAEAAQABAAEAAQABAAEAAQABAAEAAAAAAAAAAAAAAAAAAAD////////////////+////AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAA//////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAD///////8AAP////////////8AAAAAAAAAAAAAAAABAAEAAQABAAEAAAABAAEAAQABAAEAAQABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAQABAAEAAQABAAEAAQABAAEAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAQABAAEAAAABAAEAAAABAAAAAAAAAAAAAAD/////////////AAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAAAAAAAAAAAAAAAAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQAAAAEAAQABAAEAAQABAAEAAQABAAEAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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7f8CABIAHgApADAANAA2ADkAOwA8AD4APwA7ADMAKwAhABUABwD+//b/7f/n/+D/2//a/9j/1f/T/9b/3f/h/+f/8P/4////BQAMAA8AEAATABQAFAAVABIADgALAAgAAwD6//T/7//n/9//2P/S/9D/0P/P/9H/1//b/+L/6f/w//n/AwAPABYAHAAgACAAIAAgACAAIAAfACAAHQAXAA0A/f/t/9//1P/K/8P/vf+7/7v/uv+4/7n/u/+9/8D/xf/L/8//0//Z/97/4//o/+v/7//2/wEACwAUACIAMAA7AEcAUQBWAFkAWwBZAFcAVABNAEQANgAmABQAAQDv/+D/1f/K/8H/u/+4/7P/rf+r/63/sf+0/7n/v//F/8z/0v/Y/97/5P/s//D/8v/2//f/9v/1//P/8P/t/+r/5//n/+j/7f/0////DgAfADAAQgBQAFoAYgBlAGQAYgBdAFYATwBEADgAKwAbAAgA9v/j/8//vP+v/6b/m/+X/5X/kv+T/5b/mP+f/6v/tP/D/9P/3//u//r/AQAGAAsADwAQABMAFgAZABwAHAAZABYAEwAPAAsACQAFAAMAAAD6//f/9P/v/+j/5v/n/+n/7v/z//j//f8DAAUAAwD9//3//v/+/wIABgALABAAFQAZABwAHgAhACEAIAAfABsAEwAJAP3/7//k/9n/0v/P/8j/wP+6/7f/tv+2/7r/v//G/8//1v/d/+P/6P/p/+r/6//n/+X/4//h/+X/6//y//n/AgALABQAGQAcACEAJAAmACcAKQAqACoALAAtAC4AMAAvACwAJwAgABUACgAAAPb/7P/l/9//2//Y/9f/2P/a/9r/3v/i/+b/6f/s/+//7//r/+f/5//k/+L/5v/n/+b/4v/f/9n/0f/N/8n/yf/P/9X/3f/m/+//9v/8/wIABQAHAAoADAAMAA0ADQAMAAkABwAFAAYACAAJAAwAEQAWABcAGgAcABsAHQAhACYAKQArAC0AMAAtACgAJAAcABUADgAFAP3/9f/r/+L/2f/R/8b/vf+0/6v/o/+f/53/nP+e/6H/p/+u/7j/wv/P/9z/5P/u//j//v8FAAkACwAOABIAGAAcACEAIwAkACYAJQAkACIAIgAjACMAIgAiACEAHQAaABkAFgATABAADQAHAAMA/v/4//b/9P/y//H/8f/x/+//7f/q/+b/4v/i/+P/5P/m/+j/6f/q/+n/6f/r/+v/7f/w/+//7f/s/+r/6f/p/+j/5//m/+b/5v/o/+f/4f/i/9//3f/e/9n/1//Z/9z/3P/f/+X/7P/y//n/AQAIAA4AFAAfACgALgA1ADoAQABFAEUARQBFAEQAQAA8ADYALwAoACEAGgARAAgA/v/2/+3/4//b/9X/0P/K/8b/wv/A/77/uv+4/7b/sf+t/6z/rP+r/6v/sf+4/73/xP/K/9P/3v/p//T/+/8EAAsAEAAXAB0AIAAiACMAJwAqACkAKAAnACUAJAAiAB8AHgAgACAAHAAaABsAHAAdAB0AHwAhACAAIAAgABkAEQANAAQA/P/0/+v/4f/X/87/w/+5/7H/q/+k/53/mP+V/5X/lv+a/6D/qP+x/7v/xv/T/+D/7v/7/wYAFAAdACEAJwAsAC4AMAAzADcANwA4ADkAOgA8ADsAOwA7ADoANgAwACkAHwAWAAwAAwD6//L/7f/p/+b/5v/l/+X/5f/l/+X/5f/j/+H/3//Z/9P/zv/J/8L/vv+6/7f/tv+w/7H/sv+w/7L/uP+//8b/z//Y/+b/9P8AAA4AHQAqADYAQwBMAFQAXQBfAF0AWwBWAE8ARQA4ACgAGwARAAgAAQD7//n/9v/z//L/8//0//D/6f/k/+D/2v/V/9P/0v/R/9H/0f/S/9L/0f/S/9P/1v/W/9f/2v/Z/9n/3v/f/+L/5f/n/+n/7f/v//P/9v/5////AwAGAAwAEgAXAB0AIgAmAC4AMgA0ADgAOwA6ADoAOwA6ADMAKwAgABIABAD1/+j/3f/Q/8T/uv+z/6z/qP+n/6b/qP+v/7b/vv/G/87/2P/h/+n/7//3//3/AwAKAAwADgAQABAADwAOAA4ADwAQAA8ADwAOAAwACgAJAAcABgAJAAkADQAUABkAHgAkACkALQAuADAALgAnAB8AFwALAP//9P/o/9z/0P/H/77/tP+v/6z/p/+k/6L/ov+j/6j/r/+2/77/x//Q/9n/4//t//f///8HAA0AFAAdACIAKAAvADUAOQA9AEEARABGAEUAQgA9ADYALgAmAB8AFwARAAwABwABAPr/9P/w/+v/5v/h/97/3f/f/+H/5P/m/+j/6f/r/+z/6P/l/9//2f/U/87/yP/C/73/uP+3/7P/sv+1/7r/v//G/9L/4f/v//7/DwAfAC0AOQBCAEgATQBRAFQAVABSAEwASABCADsAMgApAB8AFgARAAcA///7//X/7v/n/+L/2//W/9T/zf/M/83/y//L/83/z//S/9T/1v/Y/9f/1//Y/9n/2P/W/9T/1f/X/9f/3f/j/+b/6//x//b/9//6//3/AAAGAAoAEAAXAB4AJgAuADQAPQBGAEoATgBOAE0ASABCADsAMQAoAB8AEQADAPj/7P/g/9X/zf/E/7r/tP+u/6n/qP+p/6v/q/+u/7P/uP+//8X/y//R/9j/4P/o//L/+f/+/wUACwAQABIAEgASABIAEgATABQAEgAQAA8ADgAOAA8AEQAVABgAGgAfACIAJAAmACYAJQAjACEAHAAYABYADwAIAAEA9//v/+b/3v/U/8z/x//A/7v/uf+1/7P/sv+0/7b/uP++/8L/xf/N/9b/4P/o/+//+f/9/wMADAAOABEAFAAXABkAHAAbABkAGgAZABkAGAAYABoAGQAWABcAFgAUABYAFQATABQAEwAQAA0ACwAGAP//+v/0/+7/5//h/97/3P/a/9j/0//P/8z/yv/I/8T/w//E/8b/y//P/9P/2f/f/+P/6f/w//f//P8AAAcADQAPABIAFAAXABgAGQAZABoAHAAdAB4AHwAgACEAIgAiACEAIgAeABkAFgATABAACQABAP3/+v/2//D/6v/l/+L/3f/b/9j/2f/a/9r/3P/d/97/4P/g/9//3f/c/93/3f/Z/9j/2P/Y/9n/3P/g/+P/5f/o/+7/8v/3//v/AAAGAA0AEwAdACYAKwAzADcANwA6ADsAOwA8ADwAOAA1ADIALQAqACcAIgAeABgAEgANAAcABAAAAPr/9v/z//D/7//u/+z/7P/r/+z/6//m/+H/3v/a/9j/1v/S/9D/z//N/8//0f/S/9P/2P/b/9n/2//c/93/3//g/+T/6P/t//H/+P8CAAoAEQAYABwAHgAjACcAJgAnACcAJgAlACMAIQAfAB0AGwAXABQAEwARAA4ADAANAAoABQAAAPr/9P/t/+b/4v/c/9b/0//R/87/zv/Q/9L/0//U/9X/1v/Y/9n/2v/c/9//4P/g/+T/5//r/+//8v/0//n//v8AAAQABwAKAA4AEQATABQAFgAbAB4AIQAjACYAKQArAC0AKwAoACUAIgAcABQACgAAAPf/7f/j/97/2P/T/8//y//I/8b/w//C/8P/xP/I/83/zv/R/9X/2f/e/+L/5P/o/+3/7//z//f/+f/9/wAAAwAEAAQABwAGAAUABwAIAAgACAAKAA0ADgAQABUAGQAeACIAJgApAC0AMAAyADMAMAAqACUAHwAYAA4AAgD4/+r/2//R/8f/vP+0/6v/pf+g/6H/o/+j/6n/r/+z/7n/wP/L/9b/4v/u//j/AgAMABMAGwAiACgALAAtACwAKAAlACMAIQAfABsAGAAWABYAFwATABMAFAARABEAEQARABEAEAAOAA4ADgALAAgABQACAPz/+P/z/+z/5v/g/9n/0//N/8X/wv++/7j/t/+1/7T/tv+5/7//w//J/9D/1f/g/+z/9f8AAAgAEwAcACEAKAAuADEAMwA0ADMAMQAyADMAMwA0ADIALQAnACEAGwATAA0ABQD9//v/9v/x/+//7P/r/+r/6f/m/+b/5v/k/+T/4v/i/+D/3P/c/9r/2f/Y/9j/2P/W/9b/1//X/9f/2f/b/93/3v/f/+L/5f/o/+3/9v8AAAoAFgAiACwANQA9AEEARgBKAEsASgBHAEMAOwA3ADIAKgAhABYADAAFAP7/9v/v/+j/3//Y/9H/y//F/77/vP+6/7f/uv++/7//xf/M/9P/3P/k/+z/8//4//n/+//8//v/+f/6//f/8//z//L/9P/3//r///8AAAEABQAHAAsAEgAWABwAIgAnAC0AMAAxADUANwA2ADEALAAlABoADgAEAPn/7//m/9z/1f/O/8j/xP/B/77/vf++/8H/xv/J/83/1v/a/97/5P/p/+3/8//5//v//P///wMABQAHAAsADQAQABMAFQAVABYAFwAYABsAGAAYABcAFwAVABAADgAMAAgABgAAAP3//f/4//f/+f/2//f/9v/2//T/9P/1//H/8v/v/+b/4v/c/9T/z//L/8j/x//J/8j/yv/M/9H/1//b/+P/6v/w//z/BQANABgAIQAoADEANQA4ADsAPAA7ADsANwA0ADQALgAnACEAGAAQAAoAAgD8//f/8P/t/+v/6f/o/+n/5//l/+j/6P/m/+X/5f/l/+X/4//k/+T/4//f/9r/2P/T/8//zP/I/8r/zP/P/9P/1//e/+f/8f/6/wIACQARABgAHQAiACQAJgApACwALgAvADIANAAyADAALgArACgAJAAeABoAFAALAAgAAgD6//j/8//p/+T/3v/X/9T/0P/M/8v/yv/K/8n/yv/O/9D/0f/U/9j/2//g/+X/5//s//H/9P/3//n/+//6//v/+//6//r/+f/7//z//f8BAAMABAAJAA4AFAAaACAAKAAuAC8AMQAxAC4ALAApACUAHwAZABEACQADAPz/9//z/+//6//p/+b/4v/d/97/3P/Y/9b/0//P/8z/yv/I/8X/xv/G/8X/yf/O/9L/2P/f/+X/7v/2//v/AgAKAA8AFQAbAB8AIwAlACQAJQAlACIAIQAfABsAFwATABMAFAARAAwACgAFAAEAAQAAAPz/+v/6//f/9v/0//b/+P/3//b/9v/1//f/9//1//X/8//w//D/8P/u/+3/7f/u/+z/7f/v//D/8v/0//b/9f/0//b/9f/y//L/8v/v/+3/7P/r/+v/6f/q/+7/8P/x//b/+v/6//z//P/6//z//P/9////AQADAAcADgASABQAFgAcACEAIQAlACcAJQAjAB8AGwAZABYAEQAOAAsABAABAP7/9f/v/+r/5P/f/9j/0v/Q/83/zP/N/83/zf/P/9H/1P/Y/9v/4v/s//H/9v/8//7///8AAAAAAgACAAEAAQACAAQABAAEAAQABgAGAAYABQAGAAgACAAHAAgACgALAA0ADgAQABEAEQAQAA4ACQAEAAIA/f/7//r/9v/1//X/9P/0//T/9f/4//n/+v/7//v/+P/z//P/8f/u/+//8v/z//T/9P/y//H/7v/t/+v/6P/n/+j/6//s/+z/7f/w//H/8f/y//b//P///wQABwAJAAwADgAPABEAEgATABUAFAAUABQAEgARABAADwANAA4ADQALAAsACwAJAAcABAD9//f/9f/v/+r/6v/o/+X/5P/k/+X/5v/n/+r/6v/q/+r/6f/n/+b/5//p/+3/7v/y//r//v8CAAYACwALAAsACgAKAAoACAAIAAgABwAFAAMAAgD//////f/6//b/8f/v/+//7//v/+3/7//z//X/9//7//3//f///wMABwAKABAAFAAWABoAHQAeAB4AHAAYABIADgALAAMA+//0/+3/5v/g/9f/0f/Q/8//zf/O/87/z//U/9X/1//e/+X/7P/0//v/AAADAAUABgAGAAcABwAHAAoADQANAA4AEAAMAAkACQAHAAcACgALAAwADwAQABIAFQAWABYAFgAUABUAFAAQAA0ABQD+//f/7v/n/+L/2//X/9f/1f/U/9X/1P/V/9f/2P/c/+H/5P/n/+r/7P/w//P/9P/3//j//P8DAAYACwASABYAGgAeAB0AHQAcABgAFgAWABMAEgAQAA0ACQAFAAMA///5//X/8v/u/+r/5f/f/9v/2v/Z/9r/3P/f/+H/5f/r//D/9v/7////BgAHAAYABwAHAAYABQAGAAcABgACAAEA///6//f/8//y//D/7v/v//D/8f/x//D/8//5//7/AQAFAAcACgAOAA4ADgAMAAsACQAJAAcABAADAP//+v/2//L/7//t/+v/6v/r/+3/7v/u/+//8v/w/+//7//w//H/8//4//z///8FAAkADAAOABEAEQATABYAFgAYABkAFwAUABAADAAKAAcAAwABAP3/+//3//L/7v/q/+b/4v/g/97/2v/a/9v/2v/c/+D/4f/m/+r/7P/w//X/+f/7//3/AAACAAEAAAAAAAEAAgAEAAYACQAMAA4AEAASABIAFQAZABoAGQAZABwAHQAbABoAFAAOAAcAAgD7//T/8f/t/+j/5v/l/+T/5f/j/+L/4v/h/+P/5f/k/+T/5P/j/+T/5P/i/+T/6P/q/+3/8P/0//X/9v/3//j/+f/6//z//P/+/wAAAgAEAAgADgARABQAGQAcAB0AHwAgACAAGwAYABkAFwASAA4ACgAFAAIA///7//f/8v/u/+v/5//h/93/3f/c/9v/3P/c/97/4f/i/+b/6v/s/+//8//6////BwAKAA4AEAAQABAADAAJAAUAAQD9//n/+f/3//X/9f/3//j/+P/6//r/+v/7//r/+v/8//3//f///wEABQAHAAgACQAHAAkACAAFAAUAAwADAAIAAQACAP////////3//v/9//3/+f/2//f/9P/y//L/8f/w/+//7//u/+7/8f/z//P/9//8////AAABAAQABAAFAAcACAAGAAcABgAFAAUAAwACAP//+v/5//X/8f/u/+z/6//q/+n/6v/q/+n/7f/y//X/+f/+/wIACAALAA0AEAARABEAEgARABAADwAOAA8ADgAKAAcABAD///z/+P/y/+3/7f/s/+v/7P/q/+z/7v/x//D/8P/z//T/+P/5//f/9f/z//L/8P/y//T/9f/1//T/9P/2//n/+f/8/wAAAQAEAAgACgAJAAcABwAHAAYABgAHAAkACgAKAAkACwALAAkACAAIAAYAAwABAAAA/v////7//f/+//v/+P/5//j/8//u/+z/6P/n/+T/4v/i/+L/4//m/+n/7P/v//L/9//8//3/AQAGAAkACwAMAA0ADAAOAA0ADQAOAA0ADgANAA0ACwAIAAcABgADAAEA///8//r/+f/5//n/+f/6//z//v/+//7/AAABAP7//f/8//n/+f/6//r/+v/7//n/+P/4//b/8v/y/+//6//r/+r/6P/o/+n/6v/q/+z/7f/0//j/+v/9/wEABgALAA4AEAAUABYAFgAYABgAFQATABEADQAKAAcABQADAAAA///+//3/+f/3//f/9//4//f/8//0//P/8P/v/+7/7v/t/+7/8P/x//D/8f/1//b/9f/2//b/9v/2//b/9v/3//f/+v/9//3///8BAAEAAQABAAIAAQAAAAIAAAACAAQAAwAFAAcABgAEAAQABQADAAMABAADAAEAAgAEAAAA/v/+//z/9//z/+7/6v/p/+n/6P/n/+b/5v/n/+j/6f/t//H/9f/5//3//v8CAAYACQAKAAoADQALAAkACgAKAAgABAAEAAQAAQAAAAAA/////wAAAAD+//3//f/9//r/+v/7//r//P/8//7//v8AAAMAAgADAAMAAgD//////v/7//r/+P/0//D/8P/w//D/8f/x//L/8//0//b/+v/5//v/AAD//wIABQAEAAcACQAIAAkACgAGAAUABAADAAMAAgD///3/+f/1//b/8//v//D/8P/w//P/9P/1//f/+//8////AQAAAAAA//8BAP///v////7////+///////////////+//z/+f/3//b/9v/2//j/+//8//v//P/9//7//v/+//7//f/9/////v/9//7//f/9//7//v/9//3//P/6//r/+f/3//b/+P/6//r/+//8//3//f/8//z//f/+//7//f/9//z//P/9//3//P/7//3//f8AAAMAAgADAAUABAACAAMABAAEAAUABgAFAAYABQACAP7//P/7//j/9v/0//T/8v/x//H/8f/x//H/8//0//P/9v/4//v//P/8////AAACAAMAAgADAAIAAgACAAAAAAD9//n/+P/3//b/9v/4//n/+v/5//n/+f/7//7//f/+/////////wAAAQABAAIAAAABAAEAAAAAAP7/+//5//r/+f/2//b/9P/w/+7/7P/s//D/8f/0//n/+////wMABgAIAAoACwAJAAkACgAIAAcABwAGAAMAAQABAP7//P/7//b/9P/z//P/8f/t/+v/6P/r/+7/7v/w//H/8//3//n//f/+////AwAFAAcACAAJAAoACQAHAAUABgAFAAMAAwADAAAA/v////7//v/+//z//P/8//z/+v/5//v//P/7//3//v/8//z//P/8//3//f/7//j/+v/7//f/9v/1//T/9f/1//X/8v/x//X/+P/4//j/+v/9//7//v8AAAMABAAEAAQABQAFAAUABAAEAAQABAAEAAMA//8AAAAA//8AAAAA//8AAAAAAAAAAP/////+//3//P/6//z/+//4//j/+P/4//f/9v/0//X/9P/z//f/+P/4//f/+P/5//r/+//5//n/+v/7//z/+//9/wAAAgABAAIAAgABAAIAAQABAAEAAQABAAEAAgAAAAEAAQABAAEAAAAAAAAAAQAAAP////8AAAAA///+//3//P/7//j/9//2//b/9v/1//X/9v/1//X/9f/3//f/9//4//r/+P/5//v//P///wAAAgAGAAgACAAKAAoABwAFAAMAAQABAAAA///9//3/+//5//z/+//5//r/+f/5//n/+f/5//j/+v/7//v//f/+////AAAAAP//AQABAAAAAAD//wAA/v/+//3/+//7//v/+P/3//f/9v/3//n/+f/6//r/+P/5//z//P/8//7///8AAAEAAQABAAAAAAABAP//AAABAAEAAAAAAAAA///+//7//v/+//7//v///////v8AAAEAAQABAAAA//8AAAEA//////3/+//7//3//f/9//z/+v/6//r/+P/3//j/+f/5//r//P/8//v//P/7//v//P/+//7//v/9//z//P/5//f/9//2//b/9v/4//n/+//8//v//v///wEAAQAAAAQABAADAAYABwADAAQABQABAAAAAAD///7//v/9//7//v/6//n//P/7//n/+//8//z/+//8//z//P/8//v//f/7//v//f/8//v/+v/5//f/9v/5//r/+f/7//n/+f/6//v//f/8//z//f/+/////v///wAAAAAAAAEAAQABAAIAAgACAAEAAQABAAEAAgABAAEAAQACAAIAAAD//wAAAQAAAAAA//8AAAAA/f/9//3//P/8//r/9//2//f/9f/z//T/9P/z//X/9f/1//j/9//3//n/+f/5//v/+//6//z//P/8//7//v////3//P/8//v//f/+////AAABAAIABAAEAAMABAADAAQABwAHAAUABAAEAAQABAADAAMAAAD9//7//P/5//n/+v/4//f/9v/2//j/+f/5//n/+f/6//n/+v/7//v/+//7//v//P/9//v/+//8//v//P/5//n/+v/5//v/+//7//z//f/+//7/////////AAD///////8AAP////8BAAEAAgADAAIAAgADAAMABAADAAMABAADAAQABAAEAAMAAgADAAMAAwABAAAA///+/////v////7//f/+//3//v/+//3//v/+//7//v/+//7//v/+/////v/8//3//f/6//n//P/8//v//P/7//z//P/6//n/+P/4//n/+v/7//v/+//7//3//f/+//7//v////7//v8AAAEAAgABAAIAAgABAAEAAQABAAEAAQABAAEAAAAAAAAAAAABAP//AAABAAEAAQABAAEAAAAAAAAA///////////+//3//f/+//3/+//5//r/+f/5//r/+v/6//v//P/7//v//P/8//3//f/9//7//f/+//7///////7/////////AAAAAP//AAAAAAEAAQAAAAIAAgABAAEAAAAAAAAA///9//3//f/8//z//P/8//z/+//8//3//f/9//3//v/9//z//P/8//z//f/9//7//v/9//3//f/8//v/+//7//v//P/8//z//f/9//7///////7/AAD///////////////8AAP////////7////+/////v/9//3///8AAAAAAAAAAAAAAAAAAAAAAQAAAP//AAAAAP//AAAAAP////////7////+//7//f/8//3//f///////v////7//////////////////v////////////7//v/+//7//v///////v////7//v/+///////+//////8AAAAA//8AAAAA/////////v/+//7////+//3//f/+//3//f/9//v//P/9//7//v/+//7//v/+//7//v///////f/8//3//f/9//3//f/+//7//f/+/////v/9//3//f/9//7//v/+//7//f/+//7//v/9//3//f/8//3//f/9//3//f/9//3//f/+/////v/9//7//v////////////////////7//v/+//7//v/+///////+//3//f/+//7//f/+/////////////////////////////////////////wAAAAD//////////////////////v/+//7//v/+//7////////////////////+//////////////8AAAAA//////////////7//v/+//7//v/////////+//7//f/9//3//v/+//7//v////////////////////////8AAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQABAAEAAQABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='];
@@ -443,26 +464,34 @@ function renderBeats(){const p=pat();$('beats').innerHTML=p.map((l,i)=>`<div cla
 function stepBeat(i,d){const p=pat().slice();const n=Math.max(0,Math.min(LMAX,p[i]+d));if(n===p[i])return;p[i]=n;accPat[sig]=p;put('crono-acento-v4',accPat);
   const on=$('beats').children[i]&&$('beats').children[i].classList.contains('on');renderBeats();if(on)$('beats').children[i].classList.add('on');
   if(!playing){getAc();ac.resume().catch(()=>{});loadIrd().then(()=>playLevel(ac.currentTime+.03,n))}}
+/* Botón central: con una secuencia en curso la pausa o la sigue; si no, inicia o detiene el click */
+let playDrawn=null;
+const seqCur=()=>{const c=st.start&&info(st.cur);return c&&seqs[c.u]?c:null};
+function drawPlay(){
+  const q=!!seqCur(),on=q?seqOn():playing,k=q+'|'+on;if(k===playDrawn)return;playDrawn=k;
+  $('play').classList.toggle('run',on);
+  $('play').setAttribute('aria-label',(on?(q?'Pausar':'Detener'):(q?'Reproducir':'Iniciar'))+(q?' secuencia':' click'));
+  $('playIco').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');
+}
+const clickOn=()=>playing||!!starting;   // starting: el click está arrancando (evita que suenen dos a la vez)
 async function togglePlay(){
-  if(playing){playing=false;clearInterval(schedId);marks=[];renderBeats()}
+  if(clickOn()){playing=false;starting=0;clearInterval(schedId);marks=[];renderBeats()}
   else{
-    getAc();
+    const k=starting=++playN;getAc();
     try{await ac.resume()}catch(e){}
     if(sound==='ird')await loadIrd();
-    playing=true;beat=0;marks=[];nextT=ac.currentTime+.06;sched();schedId=setInterval(loop,20);
+    if(starting!==k)return;
+    starting=0;playing=true;beat=0;marks=[];nextT=ac.currentTime+.06;sched();schedId=setInterval(loop,20);
   }
-  $('play').classList.toggle('run',playing);
-  $('play').setAttribute('aria-label',playing?'Detener click':'Iniciar click');
-  $('playIco').setAttribute('d',playing?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');
+  drawPlay();
   keepAwake();
 }
-function setBpm(v){bpm=Math.min(300,Math.max(30,Math.round(v*10)/10));$('bpmV').textContent=String(bpm).replace('.',',')}
+function setBpm(v){bpm=Math.min(300,Math.max(30,Math.round(v*10)/10));$('bpmV').textContent=String(bpm).replace('.',',');$('bpmV').classList.toggle('lg',String(bpm).length>3)}
 function setSig(v){sig=[3,4,6].includes(+v)?+v:4;[...$('sig').children].forEach(b=>b.classList.toggle('on',+b.dataset.sig===sig));renderBeats();beat=0}
 function setSub(v){sub=[1,2,4].includes(+v)?+v:1;[...$('sub').children].forEach(b=>b.classList.toggle('on',+b.dataset.sub===sub))}
 function useSongTempo(s){if(!s)return;if(s.bpm)setBpm(+s.bpm);const c=String(s.c||'');setSig(c.startsWith('6/')?6:c.startsWith('3/')?3:4);setSub(s.sub||1)}
 
 /* ================= CRONÓMETRO ================= */
-const label=s=>s?s.t:'Canción '+(st.songs.length+1);
 function planNext(){
   if(!st.plan)return null;
   const c=cultos.find(x=>x.id===st.plan.c);if(!c)return null;
@@ -470,74 +499,71 @@ function planNext(){
   st.plan.i++;return info(s);
 }
 function tick(){
-  const run=!!st.start,el=run?Date.now()-st.start:0,c=run?info(st.cur):null,s=info(st.sel);
-  $('big').classList.toggle('run',run);
-  $('big').textContent=run?'Terminar':'Empezar';
-  $('clock').textContent=fmt(el);
-  const culto=st.plan&&cultos.find(x=>x.id===st.plan.c);
-  const pos=!culto?null:run?st.plan.ci:(s?st.plan.i:null);
-  $('tStatus').textContent=culto?(st.plan.run?'▶ ':'')+culto.name+(pos!=null?` · ${pos+1} de ${culto.songs.length}`:''):'';
-  const up=$('up');
-  if(run)up.innerHTML=`Sonando: <b>${esc(label(c))}</b>${c&&c.a?' · '+esc(c.a):''}${s?`<br>Después: ${esc(s.t)}`:''}`;
-  else if(s)up.innerHTML=`Lista: <b>${esc(s.t)}</b>${s.a?' · '+esc(s.a):''}`;
-  else up.textContent=st.songs.length?'Última: '+st.songs.at(-1).name+' · '+fmt(st.songs.at(-1).ms):'Elija una canción en Cultos o Canciones, o empiece sin nombre.';
-  const ae=P[act].el,useA=run&&c&&seqs[c.u]&&ae.duration>0&&P[act].id===seqs[c.u].id;
-  const sq=run?(c&&seqs[c.u]):(s&&seqs[s.u]);
-  $('seqInfo').hidden=!sq;
-  if(sq)$('seqInfo').innerHTML=`<b>♪ Secuencia</b> · ${esc(sq.name)} · el click viene en la secuencia`;
-  $('pause').hidden=!(run&&c&&seqs[c.u]);
-  $('pause').textContent=useA&&!ae.paused?'Pausa':'▶ Reproducir';
-  const ref=useA?Math.floor(ae.duration):(run?(c&&c.d):(s&&s.d)),rem=$('rem'),bar=$('bar');
-  const live=useA&&!ae.ended&&(seekDrag!=null||ae.currentTime<ae.duration-.3);   // la rueda solo mientras la secuencia está en curso
-  bar.classList.toggle('seek',!!live);$('seekB').hidden=!live;
-  if(live){const pos=seekDrag!=null?seekDrag*ae.duration:ae.currentTime,left=Math.max(0,Math.ceil(ae.duration-pos));rem.textContent=(seekDrag!=null?'Ir a ':'Faltan ')+(seekDrag!=null?fs(Math.floor(pos)):fs(left)+' de '+fs(ref));rem.classList.remove('over');bar.hidden=false;const fr=Math.min(1,pos/ae.duration),wd=(fr*100).toFixed(2)+'%',kx='translateX('+Math.round(fr*bar.clientWidth)+'px)';if($('barI').style.width!==wd)$('barI').style.width=wd;if($('barK').style.transform!==kx)$('barK').style.transform=kx;$('seekT').textContent=fs(Math.floor(pos))+' / '+fs(ref)}
-  else if(ref!=null){const left=ref-Math.floor(el/1000);rem.textContent=run?(left>=0?'Faltan '+fs(left)+' de '+fs(ref):'+'+fs(-left)+' sobre '+fs(ref)):'Dura '+fs(ref);rem.classList.toggle('over',run&&left<0);bar.hidden=!run;$('barI').style.width=Math.min(100,el/10/ref)+'%'}
-  else{rem.textContent='';bar.hidden=true}
-  $('next').hidden=!run;$('cancel').hidden=!run;
-  $('tot').textContent='Total '+fmt(st.songs.reduce((a,x)=>a+x.ms,0)+el);
+  const run=!!st.start,c=run?info(st.cur):null,s=info(st.sel),now=run?c:s;
+  const culto=st.plan&&cultos.find(x=>x.id===st.plan.c),p=goPos();
+  $('tStatus').textContent=culto?culto.name+(p!=null?` · ${p+1} de ${culto.songs.length}`:''):'';
+  const nx=run?s:(culto&&s?info(culto.songs[st.plan.i+1]):null);
+  $('up').disabled=!now;
+  $('up').textContent=now?now.t:'Click libre';
+  $('upS').innerHTML=now?[seqs[now.u]?'<b>♪ Secuencia</b>':'',bt(now)?`<b>${bt(now)}</b>`:'<em>Sin BPM</em>',meta(now)].filter(Boolean).join(' · '):'Elija una canción en Cultos o Canciones';
+  $('upN').innerHTML=nx?`Sigue: <b>${bt(nx)||'Sin BPM'}</b> · ${esc(nx.t)}`:'';
+  drawPlay();
+  $('prev').disabled=!(culto&&p!=null&&(p>0||run));
+  $('next').disabled=!(run&&st.sel)&&!(culto&&p!=null&&p<culto.songs.length-1);
+  // barra: solo con una secuencia en curso, para adelantar o regresar el audio
+  const ae=P[act].el,useA=run&&c&&seqs[c.u]&&ae.duration>0&&P[act].id===seqs[c.u].id,rem=$('rem'),bar=$('bar');
+  const live=!!useA&&!ae.ended&&(seekDrag!=null||ae.currentTime<ae.duration-.3);
+  bar.classList.toggle('seek',live);$('seekB').classList.toggle('live',live);bar.hidden=rem.hidden=!live;
+  if(live){const pos=seekDrag!=null?seekDrag*ae.duration:ae.currentTime;rem.textContent=(seekDrag!=null?'Ir a ':'')+fs(Math.floor(pos))+' / '+fs(Math.floor(ae.duration));
+    const fr=Math.min(1,pos/ae.duration),wd=(fr*100).toFixed(2)+'%',kx='translateX('+Math.round(fr*bar.clientWidth)+'px)';if($('barI').style.width!==wd)$('barI').style.width=wd;if($('barK').style.transform!==kx)$('barK').style.transform=kx}
 }
-function renderHist(){
-  const n=st.songs.length;
-  $('hist').innerHTML=st.songs.map((s,i)=>{const diff=s.ref!=null?Math.round(s.ms/1000)-s.ref:null;
-    return `<li data-i="${i}"><span class="n">${i+1}</span><div><input value="${esc(s.name)}" aria-label="Nombre de la canción ${i+1}"><small>${esc(s.artist||'')}${s.ref!=null?`${s.artist?' · ':''}ref. ${fs(s.ref)} · <em>${diff>=0?'+':'−'}${fs(Math.abs(diff))}</em>`:''}</small></div><span class="d">${fmt(s.ms)}</span><button class="x" data-del="${i}" aria-label="Quitar canción ${i+1}">✕</button></li>`}).join('');
-  $('hEmpty').hidden=n>0;
-  $('sN').textContent=n;$('sT').textContent=fmt(st.songs.reduce((a,x)=>a+x.ms,0));
-  tick();
-}
-function finish(){
-  stopSeq();
-  const c=info(st.cur);
-  st.songs.push({id:Date.now().toString(36),name:label(c),artist:(c&&c.a)||'',ref:c&&c.d!=null?c.d:null,u:(c&&c.u)||'',ms:Date.now()-st.start,at:st.start});
-  st.start=null;st.cur=null;
-  if(st.plan&&st.plan.run&&playing)togglePlay();   // en "Tocar en orden" el click para entre canciones
-  if(st.sel)useSongTempo(info(st.sel));
-}
+/* st.cur = canción en curso (sonando o en pausa), st.sel = la lista o la que sigue */
+let wants=false;   // se pidió que suene (la secuencia puede tardar un momento en cargar)
+const sounding=()=>clickOn()||seqOn()||(wants&&!!st.start&&Date.now()-st.start<1500);
+function stopAll(){wants=false;stopSeq();if(clickOn())togglePlay();st.start=null;st.cur=null}
 function begin(){
   if(st.plan)st.plan.ci=st.sel?st.plan.i:null;
-  st.start=Date.now();st.cur=st.sel;st.sel=planNext();
+  st.start=Date.now();st.cur=st.sel;st.sel=planNext();wants=true;
   const c=info(st.cur);
   if(c&&seqs[c.u])startSeq(c);
-  else if(c&&st.plan&&st.plan.run&&!playing)togglePlay();   // canción sin secuencia: arranca el click a su tempo
+  else if(!clickOn())togglePlay();   // canción sin secuencia: arranca el click a su tempo
   preloadNext();
+}
+function refresh(){save();tick();renderCulto();keepAwake()}
+/* Posición de la canción actual dentro del culto (la que suena, o la que está lista) */
+function goPos(){if(!st.plan)return null;if(st.start)return st.plan.ci==null?null:st.plan.ci;return st.sel?st.plan.i:null}
+function skip(d){
+  const snd=sounding(),c=st.plan&&cultos.find(x=>x.id===st.plan.c);
+  if(d>0&&st.start&&st.sel){stopAll()}
+  else{
+    const p=goPos();if(!c||p==null)return;
+    const j=Math.max(0,p+d);if(j>=c.songs.length)return;
+    stopAll();st.plan.i=j;st.sel=slim(c.songs[j]);
+  }
+  useSongTempo(info(st.sel));ensureInfo(info(st.sel));
+  if(snd)begin();else preloadNext();
+  refresh();
+}
+function playBtn(){
+  if(seqCur()){wants=!seqOn();pauseSeq()}
+  else if(st.start||clickOn()||!st.sel){wants=!clickOn();togglePlay()}
+  else begin();
+  refresh();
 }
 function playCulto(){
   const c=cultos.find(x=>x.id===openCulto);if(!c||!c.songs.length){toast('Agregue canciones a este culto primero',null);return}
-  if(st.start)finish();
-  stopSeq();if(playing)togglePlay();
-  prepare(c.songs[0],{c:c.id,i:0,run:true});
-  showTab('click');begin();
-  save();renderHist();renderCulto();keepAwake();
+  stopAll();prepare(c.songs[0],{c:c.id,i:0});
+  c.songs.forEach(s=>ensureInfo(info(s)));   // busca el BPM de las que falten
+  showTab('click');begin();refresh();
   toast('Tocando '+c.name+' en orden',null);
 }
-function toggleTimer(){
-  if(st.start)finish();else begin();
-  save();renderHist();renderCulto();keepAwake();
-  try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
-}
+/* Elegir una canción: si algo está sonando queda como la siguiente; si no, queda lista */
 function prepare(s,plan){
+  if(st.start&&!sounding())stopAll();
   s=info(s);st.sel=slim(s);st.plan=plan||null;
   if(!st.start)useSongTempo(s);
-  save();renderHist();renderCulto();ensureInfo(s);preloadNext();
+  refresh();ensureInfo(s);preloadNext();
+  toast(st.start?'Sigue: '+s.t+' · toque ⏭ para pasar':'Lista: '+s.t,null);
 }
 
 /* ================= SECUENCIAS (MP3 guardados en el teléfono) ================= */
@@ -557,7 +583,7 @@ async function loadInto(p,s){
 function preloadNext(){const s=info(st.sel);if(s&&seqs[s.u]&&!P.some(p=>p.id===seqs[s.u].id))loadInto(P[1-act],s)}
 function playP(p){p.el.currentTime=0;const r=p.el.play();if(r&&r.catch)r.catch(()=>{toast('Toque ▶ Reproducir para iniciar la secuencia',null);tick()})}
 function startSeq(s){
-  const q=seqs[s.u];if(playing)togglePlay();
+  const q=seqs[s.u];if(clickOn())togglePlay();
   let p=P.find(x=>x.id===q.id);
   if(p){act=P.indexOf(p);P[1-act].el.pause();playP(p)}
   else{act=1-act;p=P[act];P[1-act].el.pause();loadInto(p,s).then(ok=>{if(ok&&st.cur&&st.cur.u===s.u)playP(p)})}
@@ -572,9 +598,11 @@ function seekEl(){const c=info(st.cur);if(!st.start||!c||!seqs[c.u])return null;
 function seekTo(sec){const ae=seekEl();if(!ae)return;ae.currentTime=Math.max(0,Math.min(ae.duration-.3,sec));tick()}
 function seekFrac(e){const r=$('bar').getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))}
 P.forEach(p=>{
-  p.el.addEventListener('ended',()=>{if(P[act]===p&&st.start){finish();
-    const cu=st.plan&&st.plan.run&&cultos.find(x=>x.id===st.plan.c);if(cu&&cu.auto&&st.sel)begin();
-    save();renderHist();renderCulto();keepAwake();preloadNext();try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}}});
+  p.el.addEventListener('ended',()=>{if(P[act]!==p||!st.start)return;
+    const was=st.cur,cu=st.plan&&cultos.find(x=>x.id===st.plan.c);
+    st.start=null;st.cur=null;wants=false;
+    if(st.sel){useSongTempo(info(st.sel));if(cu&&cu.auto)begin()}else st.sel=was;   // al final del culto queda la última canción
+    refresh();preloadNext()});
   p.el.addEventListener('play',()=>{keepAwake();tick()});p.el.addEventListener('pause',()=>{keepAwake();tick()});
 });
 const getDur=blob=>new Promise(res=>{const a=new Audio(),u=URL.createObjectURL(blob);a.preload='metadata';a.onloadedmetadata=()=>{res(isFinite(a.duration)?a.duration:null);URL.revokeObjectURL(u)};a.onerror=()=>{res(null);URL.revokeObjectURL(u)};a.src=u});
@@ -606,17 +634,18 @@ function removeSeq(u){const q=seqs[u];if(!q)return;delete seqs[u];saveSeqs();P.f
 async function api(path){if(!API)throw new Error('sin-api');const r=await fetch(API+path);if(!r.ok)throw new Error('http '+r.status);return r.json()}
 const inflight=new Set(),tried=new Set();
 async function ensureInfo(s){
-  if(!s||!s.u||!API||/^(local|man):/.test(String(s.u))||s.ed||(s.d!=null&&s.bpm!=null)||inflight.has(s.u)||tried.has(s.u))return;
+  if(!s||!s.u||!API||/^(local|man):/.test(String(s.u))||s.ed||s.bpm!=null||inflight.has(s.u)||tried.has(s.u))return;
   inflight.add(s.u);
   try{const j=await api('/cancion?u='+encodeURIComponent(s.u));const r=remember({...j,a:s.a||j.a,t:s.t||j.t});Object.assign(s,r);tried.add(s.u);
     if(st.sel&&st.sel.u===s.u){st.sel=slim(s);if(!st.start)useSongTempo(s);save()}
+    if(st.cur&&st.cur.u===s.u){const had=st.cur.bpm;st.cur=slim(s);if(had==null)useSongTempo(s);save()}   // el BPM llegó con la canción ya sonando
     inflight.delete(s.u);
-    renderHist();renderCultos();renderRes();
-    if(sheetSong&&sheetSong.u===s.u){Object.assign(sheetSong,r);$('dSongP').textContent=[r.a,r.d!=null?fs(r.d):'',r.bpm?r.bpm+' BPM':'',r.k].filter(Boolean).join(' · ')}
+    tick();renderCultos();renderRes();
+    if(sheetSong&&sheetSong.u===s.u){Object.assign(sheetSong,r);$('dSongP').textContent=[r.a,bt(r),r.k].filter(Boolean).join(' · ')}
   }catch(e){inflight.delete(s.u)}
 }
 async function fillInfo(my){
-  const todo=view.songs.filter(s=>s.d==null);let i=0;
+  const todo=view.songs.filter(s=>s.bpm==null);let i=0;
   const w=async()=>{while(i<todo.length&&my===qSeq){await ensureInfo(todo[i++])}};
   await Promise.all([w(),w(),w()]);
 }
@@ -630,12 +659,22 @@ async function search(q){
   view={kind:'q',songs:localMatch(q),artists:[],msg:API?'Buscando en secuencias.com…':'Mostrando canciones guardadas'};renderRes();
   if(!API)return;
   try{
-    const j=await api('/buscar?q='+encodeURIComponent(q));if(my!==qSeq)return;
+    const j=await api('/buscar?v=4&q='+encodeURIComponent(q));if(my!==qSeq)return;
     const online=(j.canciones||[]).map(s=>({...remember(s)}));const seen=new Set(online.map(s=>s.u));
-    view.songs=[...online,...view.songs.filter(s=>!seen.has(s.u))];view.artists=j.artistas||[];
-    view.msg=view.songs.length||view.artists.length?'':'Sin resultados en secuencias.com';
+    view.songs=[...online,...view.songs.filter(s=>!seen.has(s.u))];view.artists=j.artistas||[];view.obj={q};view.next=j.siguiente||null;
+    view.msg=j.aprox?'No salió exacto; esto es lo más parecido':view.songs.length||view.artists.length?'':'Sin resultados en secuencias.com';
     renderRes();fillInfo(my);
   }catch(e){if(my!==qSeq)return;view.msg=view.songs.length?'Sin conexión: mostrando canciones guardadas':'Sin conexión y sin canciones guardadas con ese nombre';renderRes()}
+}
+/* Más resultados de la misma búsqueda */
+async function moreSearch(){
+  const my=++qSeq,q=view.obj.q,p=view.next;view.msg='Cargando más…';renderRes();
+  try{
+    const j=await api('/buscar?v=4&q='+encodeURIComponent(q)+'&p='+p);if(my!==qSeq)return;
+    const seen=new Set(view.songs.map(s=>s.u));
+    view.songs=[...view.songs,...(j.canciones||[]).filter(s=>!seen.has(s.u)).map(s=>info(s))];view.next=j.siguiente||null;view.msg='';
+    renderRes();fillInfo(my);
+  }catch(e){if(my!==qSeq)return;view.msg='No se pudo cargar. Revise la conexión.';renderRes()}
 }
 async function openList(kind,obj,p=1){
   const my=++qSeq;
@@ -662,7 +701,7 @@ function renderRes(){
   if(view.songs.length){
     if(view.kind==='q')h+='<div class="grp">Canciones</div>';
     const tgt=addTo&&cultos.find(c=>c.id===addTo);
-    h+=view.songs.map((s,i)=>{const on=tgt&&inCulto(tgt,s.u);return `<div class="it"><button class="pick" data-pick="${i}"><b>${esc(s.t)}</b><span>${meta(s)||'&nbsp;'}</span></button><span class="d dur${s.d==null?' wait':''}">${s.d==null?'…':fs(s.d)}</span><button class="add${on?' in':''}" data-add="${i}" aria-label="${tgt?(on?'Quitar de ':'Agregar a ')+esc(tgt.name):'Agregar a un culto'}">${on?'✓':'+'}</button></div>`}).join('');
+    h+=view.songs.map((s,i)=>{const on=tgt&&inCulto(tgt,s.u);return `<div class="it"><button class="pick" data-pick="${i}"><b>${esc(s.t)}</b><span>${meta(s)||'&nbsp;'}</span></button><span class="d dur bpmr${s.bpm?'':' wait'}">${s.bpm?String(s.bpm).replace('.',',')+'<small>BPM</small>':inflight.has(s.u)?'…':'—'}</span><button class="add${on?' in':''}" data-add="${i}" aria-label="${tgt?(on?'Quitar de ':'Agregar a ')+esc(tgt.name):'Agregar a un culto'}">${on?'✓':'+'}</button></div>`}).join('');
   }
   if(view.next)h+='<button class="more" id="more">Más canciones</button>';
   if(view.kind==='q'&&!/^(Buscando|Cargando)/.test(view.msg||''))h+=`<button class="more" id="mk">+ ¿No está? Crear "${esc($('q').value.trim())}" a mano</button>`;
@@ -681,7 +720,7 @@ function setMode(m){
 function openSheet(s){
   sheetSong=info(s);remember({...s});
   $('dSongT').textContent=sheetSong.t;
-  $('dSongP').textContent=[sheetSong.a,sheetSong.d!=null?fs(sheetSong.d):'',sheetSong.bpm?sheetSong.bpm+' BPM':'',sheetSong.k].filter(Boolean).join(' · ');
+  $('dSongP').textContent=[sheetSong.a,bt(sheetSong)||'Sin BPM',sheetSong.k].filter(Boolean).join(' · ');
   renderSheet();$('dSong').showModal();ensureInfo(sheetSong);
 }
 function renderSheet(){
@@ -697,9 +736,8 @@ function toggleIn(c,s){
 }
 
 /* ================= CULTOS ================= */
-const cTotal=c=>c.songs.reduce((a,s)=>a+(info(s).d||0),0);
 function renderCultos(){
-  $('cList').innerHTML=cultos.map(c=>`<button class="culto" data-open="${esc(c.id)}"><div><b>${esc(c.name)}</b><span>${c.songs.length} ${c.songs.length===1?'canción':'canciones'}</span></div><span class="tt">${c.songs.length?fs(cTotal(c)):''}</span></button>`).join('');
+  $('cList').innerHTML=cultos.map(c=>`<button class="culto" data-open="${esc(c.id)}"><div><b>${esc(c.name)}</b><span>${c.songs.length} ${c.songs.length===1?'canción':'canciones'}</span></div><span class="tt">›</span></button>`).join('');
   renderCulto();
 }
 function renderCulto(){
@@ -708,12 +746,11 @@ function renderCulto(){
   if(!c)return;
   $('cName').textContent=c.name;
   $('cAuto').checked=!!c.auto;$('cPlay').disabled=!c.songs.length;
-  const miss=c.songs.filter(s=>info(s).d==null).length;
-  $('cTot').textContent=c.songs.length?fs(cTotal(c))+(miss?' +':''):'';
-  $('cSongs').innerHTML=c.songs.map((s0,i)=>{const s=info(s0),now=(st.sel&&st.sel.u===s.u)||(st.cur&&st.cur.u===s.u);
-    return `<li class="${now?'now':''}"><span class="n">${i+1}</span><button class="pick" data-prep="${i}"><b>${esc(s.t)}</b><span>${meta(s)||'&nbsp;'}${s.d!=null?' · '+fs(s.d):''}</span></button><button class="sq${seqs[s.u]?' on':''}" data-sq="${i}" aria-label="${seqs[s.u]?'Secuencia: '+esc(seqs[s.u].name):'Agregar secuencia'}">♪</button><span class="mv"><button data-up="${i}" aria-label="Subir">▲</button><button data-dn="${i}" aria-label="Bajar">▼</button></span><button class="x" data-rm="${i}" aria-label="Quitar ${esc(s.t)}">✕</button></li>`}).join('');
+  $('cTot').textContent=c.songs.length?c.songs.length+(c.songs.length===1?' canción':' canciones'):'';
+  $('cSongs').innerHTML=c.songs.map((s0,i)=>{const s=info(s0),a=st.cur||st.sel,now=a&&a.u===s.u;
+    return `<li class="${now?'now':''}"><span class="n">${i+1}</span><button class="pick" data-prep="${i}"><b>${esc(s.t)}</b><span><b>${bt(s)||'Sin BPM'}</b>${meta(s)?' · '+meta(s):''}</span></button><button class="sq${seqs[s.u]?' on':''}" data-sq="${i}" aria-label="${seqs[s.u]?'Secuencia: '+esc(seqs[s.u].name):'Agregar secuencia'}">♪</button><span class="mv"><button data-up="${i}" aria-label="Subir">▲</button><button data-dn="${i}" aria-label="Bajar">▼</button></span><button class="x" data-rm="${i}" aria-label="Quitar ${esc(s.t)}">✕</button></li>`}).join('');
   $('cEmpty').hidden=c.songs.length>0;
-  c.songs.forEach(s=>{const x=info(s);if(x.d==null)ensureInfo(x)});
+  c.songs.forEach(s=>{const x=info(s);if(x.bpm==null)ensureInfo(x)});
 }
 /* ================= EQUIPO (canciones y cultos compartidos por el Worker) ================= */
 let team=localStorage.getItem('crono-equipo')||'',syncT=0,syncing=false,syncAgain=false,syncErr='',lastTry=0;
@@ -767,12 +804,11 @@ function renderSync(msg){
 let editCtx=null,eSig='4/4',eSub=1;
 function setESub(v){eSub=[1,2,4].includes(+v)?+v:1;[...$('eS').children].forEach(b=>b.classList.toggle('on',+b.dataset.s===eSub))}
 function setESig(c){eSig=c;[...$('eC').children].forEach(b=>b.classList.toggle('on',b.dataset.c===c))}
-function parseDur(v){v=String(v||'').trim();if(!v)return null;let m=v.match(/^(\d{1,2})[:.,'´ ](\d{1,2})$/);if(m&&+m[2]<60)return +m[1]*60+ +m[2];m=v.match(/^\d{1,2}$/);if(m)return +v*60;m=v.match(/^\d{3,4}$/);if(m)return +v;return NaN}
 function openEdit(song,ctx){
   editCtx={u:song&&song.u||null,...(ctx||{})};const s=song?info(song):null;
   $('dEditT').textContent=s?'Editar canción':'Nueva canción';
   $('eT').value=s?s.t:(ctx&&ctx.t||'');$('eA').value=s?(s.a||''):'';
-  $('eB').value=s&&s.bpm?String(s.bpm).replace('.',','):'';$('eD').value=s&&s.d!=null?fs(s.d):'';
+  $('eB').value=s&&s.bpm?String(s.bpm).replace('.',','):'';
   const c=String(s&&s.c||'');setESig(c.startsWith('6/')?'6/8':c.startsWith('3/')?'3/4':'4/4');setESub(s&&s.sub||1);
   $('eErr').hidden=true;$('dEdit').showModal();if(!s)setTimeout(()=>$('eT').focus(),50);
 }
@@ -780,16 +816,14 @@ function saveEdit(){
   const err=t=>{$('eErr').textContent=t;$('eErr').hidden=false};
   const t=$('eT').value.trim(),a=$('eA').value.trim();
   const bs=$('eB').value.trim().replace(',','.'),bpm=bs?Math.round(+bs*10)/10:null;
-  const d=parseDur($('eD').value);
   if(!t)return err('Escriba el título de la canción.');
   if(bs&&!(bpm>=30&&bpm<=300))return err('El tempo debe ser un número entre 30 y 300.');
-  if(Number.isNaN(d))return err('Escriba la duración como minutos:segundos, por ejemplo 4:30.');
   let u=editCtx.u;const isNew=!u;if(isNew)u='man:'+Date.now().toString(36);
-  cat[u]={...(cat[u]||{}),u,t,a,bpm,c:eSig,sub:eSub,d,ed:1,m:Date.now()};put(KCAT,cat);syncSoon();   // ed: datos puestos a mano, no se reemplazan con secuencias.com
+  cat[u]={...(cat[u]||{}),u,t,a,bpm,c:eSig,sub:eSub,ed:1,m:Date.now()};put(KCAT,cat);syncSoon();   // ed: datos puestos a mano, no se reemplazan con secuencias.com
   const fresh=slim(cat[u]);   // los cultos muestran los datos nuevos solos (info() los toma de cat)
   if(isNew&&editCtx.culto){const c=cultos.find(x=>x.id===editCtx.culto);if(c){c.songs.push(fresh);saveC()}}
   if(st.sel&&st.sel.u===u){st.sel=fresh;if(!st.start)useSongTempo(fresh)}
-  if(st.cur&&st.cur.u===u)st.cur=fresh;
+  if(st.cur&&st.cur.u===u){st.cur=fresh;useSongTempo(fresh)}
   save();
   view.songs=view.songs.map(s=>s.u===u?info(s):s);
   $('dEdit').close();
@@ -813,16 +847,19 @@ function showTab(t){
 }
 
 /* ================= EVENTOS ================= */
-$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+  if(b.dataset.tab==='canciones'&&!$('t-cultos').hidden&&!$('cDet').hidden)addTo=openCulto;   // viene de un culto abierto: lo que elija va a ese culto
+  showTab(b.dataset.tab)});
 $('steps').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)setBpm(bpm+ +b.dataset.step)});
 $('sig').addEventListener('click',e=>{const b=e.target.closest('[data-sig]');if(b)setSig(b.dataset.sig)});
-$('play').addEventListener('click',togglePlay);
+$('play').addEventListener('click',playBtn);
 $('beats').addEventListener('click',e=>{const u=e.target.closest('[data-lup]'),d=e.target.closest('[data-ldn]');if(u)stepBeat(+u.dataset.lup,1);else if(d)stepBeat(+d.dataset.ldn,-1)});
 $('snd').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(b)chooseSound(b.dataset.snd)});
-$('big').addEventListener('click',toggleTimer);
-$('next').addEventListener('click',()=>{finish();begin();save();renderHist();renderCulto()});
-$('pause').addEventListener('click',()=>{const c=info(st.cur);if(!c||!seqs[c.u])return;const p=P[act];
-  if(p.id===seqs[c.u].id){if(p.el.paused){const r=p.el.play();r&&r.catch&&r.catch(()=>{})}else p.el.pause()}else startSeq(c)});
+$('next').addEventListener('click',()=>skip(1));
+$('prev').addEventListener('click',()=>skip(-1));
+$('up').addEventListener('click',()=>{const s=st.start?st.cur:st.sel;if(s)openSheet(s)});
+function pauseSeq(){const c=seqCur();if(!c)return;const p=P[act];
+  if(p.id===seqs[c.u].id){if(p.el.paused){const r=p.el.play();r&&r.catch&&r.catch(()=>{})}else p.el.pause()}else startSeq(c)}
 $('cNewSong').addEventListener('click',()=>openEdit(null,{culto:openCulto}));
 $('newSong').addEventListener('click',()=>openEdit(null,{culto:addTo||null}));
 $('eC').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setESig(b.dataset.c)});
@@ -837,23 +874,12 @@ $('eNo').addEventListener('click',()=>$('dEdit').close());
 $('dEdit').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();saveEdit()}});
 $('cOwn').addEventListener('click',()=>{pickFor={culto:openCulto};$('fileIn').value='';$('fileIn').click()});
 $('fileIn').addEventListener('change',e=>attachFile(e.target.files[0]));
-$('cancel').addEventListener('click',()=>{stopSeq();const old={start:st.start,cur:st.cur};st.start=null;st.cur=null;keepAwake();save();renderHist();toast('Tiempo descartado',{old})});
-$('hist').addEventListener('input',e=>{const li=e.target.closest('li');if(e.target.tagName==='INPUT'&&li){st.songs[+li.dataset.i].name=e.target.value;save();tick()}});
-$('hist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=+b.dataset.del;const [s]=st.songs.splice(i,1);save();renderHist();toast('Quitada: '+s.name,{i,s})});
 $('undo').addEventListener('click',()=>{
   if(!undoData)return;const u=undoData;
-  if(u.all)st.songs=u.all;else if(u.s)st.songs.splice(u.i,0,u.s);else if(u.old&&!st.start){st.start=u.old.start;st.cur=u.old.cur}
-  else if(u.cul){const c=cultos.find(x=>x.id===u.cul);if(c){c.songs.splice(u.ci,0,u.song);saveC()}}
+  if(u.cul){const c=cultos.find(x=>x.id===u.cul);if(c){c.songs.splice(u.ci,0,u.song);saveC()}}
   else if(u.culto){cultos.splice(u.at,0,u.culto);saveC()}
-  undoData=null;$('msg').hidden=true;save();renderHist();renderCultos();keepAwake();
+  undoData=null;$('msg').hidden=true;save();tick();renderCultos();keepAwake();
 });
-$('clear').addEventListener('click',()=>{if(!st.songs.length)return;ask('¿Borrar las canciones tocadas?','Se borra la lista de tiempos de hoy.','Borrar',()=>{const all=st.songs;st.songs=[];save();renderHist();toast('Lista borrada',{all})})});
-$('copy').addEventListener('click',async()=>{
-  const tot=st.songs.reduce((a,s)=>a+s.ms,0);
-  const txt=st.songs.map((s,i)=>`${i+1}. ${s.name}${s.artist?' ('+s.artist+')':''} — ${fmt(s.ms)}${s.ref!=null?' [ref. '+fs(s.ref)+']':''}`).join('\n')+`\n\nTotal: ${fmt(tot)} (${st.songs.length} canciones)`;
-  try{await navigator.clipboard.writeText(txt);toast('Lista copiada',null)}catch(e){toast('No se pudo copiar',null)}
-});
-
 $('cList').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){openCulto=b.dataset.open;renderCulto();scrollTo(0,0)}});
 $('cBack').addEventListener('click',()=>{openCulto=null;renderCultos()});
 $('cNew').addEventListener('click',()=>askName('Nuevo culto','',n=>{cultos.push({id:'c'+Date.now().toString(36),name:n,songs:[],o:Date.now()});saveC();renderCultos()}));
@@ -871,7 +897,7 @@ $('cSongs').addEventListener('click',e=>{
   const c=cultos.find(x=>x.id===openCulto);if(!c)return;
   const p=e.target.closest('[data-prep]'),u=e.target.closest('[data-up]'),d=e.target.closest('[data-dn]'),r=e.target.closest('[data-rm]'),q=e.target.closest('[data-sq]');
   if(q){openSheet(c.songs[+q.dataset.sq])}
-  else if(p){const i=+p.dataset.prep;prepare(c.songs[i],{c:c.id,i});showTab('click');toast('Lista: '+c.songs[i].t,null)}
+  else if(p){const i=+p.dataset.prep;prepare(c.songs[i],{c:c.id,i});showTab('click')}
   else if(u||d){const i=+(u||d).dataset[u?'up':'dn'],j=i+(u?-1:1);if(j<0||j>=c.songs.length)return;[c.songs[i],c.songs[j]]=[c.songs[j],c.songs[i]];saveC();renderCulto()}
   else if(r){const i=+r.dataset.rm;const [song]=c.songs.splice(i,1);saveC();renderCulto();toast('Quitada: '+song.t,{cul:c.id,ci:i,song})}
 });
@@ -882,7 +908,7 @@ $('dAskOk').addEventListener('click',()=>{$('dAsk').close();askCb&&askCb()});
 $('dAskNo').addEventListener('click',()=>$('dAsk').close());
 
 $('mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)});
-$('q').addEventListener('input',e=>{$('qx').hidden=!e.target.value;clearTimeout(qTimer);const v=e.target.value;if(mode==='tema'){search(v);return}qTimer=setTimeout(()=>search(v),300)});
+$('q').addEventListener('input',e=>{$('qx').hidden=!e.target.value;clearTimeout(qTimer);const v=e.target.value;if(mode==='tema'){search(v);return}qTimer=setTimeout(()=>search(v),450)});
 $('q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;clearTimeout(qTimer);
   if(mode==='tema'){const w=norm(e.target.value);const t=THEMES.find(x=>norm(x.n)===w)||THEMES.find(x=>norm(x.n).includes(w));if(t)openList('tema',{id:t.id,n:t.n})}
   else search(e.target.value);
@@ -893,16 +919,17 @@ $('addX').addEventListener('click',()=>{const id=addTo;addTo=null;showTab('culto
 $('res').addEventListener('click',e=>{
   const p=e.target.closest('[data-pick]'),a=e.target.closest('[data-add]'),ar=e.target.closest('[data-art]');
   if(a){const s=view.songs[+a.dataset.add];const t=addTo&&cultos.find(c=>c.id===addTo);if(t)toggleIn(t,s);else openSheet(s)}
-  else if(p)openSheet(view.songs[+p.dataset.pick]);
+  else if(p){const s=view.songs[+p.dataset.pick],t=addTo&&cultos.find(c=>c.id===addTo);   // agregando a un culto: tocar el nombre también la agrega
+    if(!t)openSheet(s);else if(inCulto(t,s.u))toast('Ya está en '+t.name,null);else toggleIn(t,s)}
   else if(ar){const x=view.artists[+ar.dataset.art];openList('artist',{u:x.u,n:x.a})}
-  else if(e.target.id==='more'&&view.next)openList(view.kind,view.obj,view.next);
+  else if(e.target.id==='more'&&view.next){if(view.kind==='q')moreSearch();else openList(view.kind,view.obj,view.next)}
   else if(e.target.id==='mk')openEdit(null,{t:$('q').value.trim(),culto:addTo||null});
 });
 $('dSongL').addEventListener('click',e=>{
   const c=e.target.closest('[data-cul]'),u=e.target.closest('[data-use]'),sq=e.target.closest('[data-seq]');
   if(e.target.closest('[data-edit]')){openEdit(sheetSong);return}
   if(sq){if(sq.dataset.seq==='add'){pickFor={song:{...sheetSong}};$('fileIn').value='';$('fileIn').click()}else ask('¿Quitar la secuencia?','Se borra el MP3 guardado en este teléfono para "'+sheetSong.t+'".','Quitar',()=>removeSeq(sheetSong.u))}
-  else if(u){prepare(sheetSong,null);$('dSong').close();showTab('click');toast('Lista: '+sheetSong.t,null)}
+  else if(u){prepare(sheetSong,null);$('dSong').close();showTab('click')}
   else if(c){const cu=cultos.find(x=>x.id===c.dataset.cul);if(cu)toggleIn(cu,sheetSong)}
 });
 $('dSongOk').addEventListener('click',()=>$('dSong').close());
@@ -913,9 +940,12 @@ setInterval(()=>{if(!document.hidden&&team){if(Date.now()-lastTry>45000)sync();e
 setInterval(()=>{if(st.start)tick()},250);
 
 const saved=load(KEY,null);
-if(saved&&Array.isArray(saved.songs))st={sel:null,cur:null,plan:null,...saved};
+if(saved)st={start:null,cur:null,sel:saved.start?saved.cur:saved.sel,plan:saved.plan||null};   // al reabrir, la canción que estaba en curso queda lista
+if(st.plan&&saved.start&&saved.plan.ci!=null)st.plan.i=saved.plan.ci;
+if(!st.sel)st.plan=null;
 setBpm(130);setSig(4);renderSounds();
-renderHist();renderCultos();renderRes();keepAwake();renderSync();sync();
+useSongTempo(info(st.sel));   // al reabrir, el tempo de la canción que quedó cargada
+tick();renderCultos();renderRes();keepAwake();renderSync();sync();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
