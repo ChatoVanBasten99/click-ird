@@ -393,9 +393,37 @@ function stampC(){
   Object.keys(cSnap).forEach(id=>{if(!ids.has(id)){gone[id]=now;delete cSnap[id]}});
   put('crono-gone',gone);
 }
-const save=()=>put(KEY,st),saveC=()=>{stampC();put(KCUL,cultos);syncSoon()};
+const save=()=>put(KEY,st),saveC=()=>{stampC();put(KCUL,cultos);saveLib();syncSoon()};
 const info=s=>{if(!s)return s;const i={...s,...(cat[s.u]||{})};const q=seqs[i.u];if(q&&q.dur)i.d=Math.floor(q.dur);return i};
-const remember=s=>{if(!s||!s.u)return s;const c={...s};delete c.busy;delete c.x2;cat[s.u]={...(cat[s.u]||{}),...Object.fromEntries(Object.entries(c).filter(([,v])=>v!=null&&v!==''))};put(KCAT,cat);return cat[s.u]};
+/* Canciones guardadas (sv): las que están o estuvieron en algún culto. Van a la nube del equipo y quedan
+   copiadas en cada teléfono, para encontrarlas sin internet. m: 1 sin BPM, 2 con BPM; así una canción
+   editada a mano (m = fecha) siempre gana al unir. */
+function putCat(){
+  const s=JSON.stringify(cat);
+  try{localStorage.setItem(KCAT,s)}catch(e){   // memoria llena: se sueltan las que solo se vieron en búsquedas
+    const en=new Set(cultos.flatMap(c=>c.songs.map(x=>x.u)));
+    Object.keys(cat).forEach(u=>{const x=cat[u];if(!x||!(x.sv||x.ed||seqs[u]||en.has(u)))delete cat[u]});put(KCAT,cat)}
+}
+const isSaved=s=>!!(s&&(s.sv||s.ed||seqs[s.u]));
+const savedList=()=>Object.values(cat).filter(s=>isSaved(s)&&s.t).sort((a,b)=>norm(a.t)<norm(b.t)?-1:1).map(s=>info(s));
+function saveLib(){
+  let ch=false;const use=new Map();
+  cultos.forEach(c=>c.songs.forEach(s=>{if(s.u&&!/^local:/.test(s.u))use.set(s.u,s)}));
+  Object.values(cat).forEach(s=>{if(s&&s.sv&&!use.has(s.u))use.set(s.u,s)});
+  use.forEach((s,u)=>{const o=cat[u]||{};if(o.ed)return;
+    const n={};[s,o].forEach(x=>['t','a','al','d','k','bpm','c','sub'].forEach(k=>{if(x[k]!=null&&x[k]!=='')n[k]=x[k]}));
+    const m=n.bpm!=null?2:1;if(o.sv&&(o.m||0)>=m)return;
+    cat[u]={...n,u,sv:1,m};ch=true});
+  if(ch){putCat();syncSoon()}
+  return ch;
+}
+/* Con internet, completa el BPM de las guardadas que no lo tengan */
+let filling=false;
+async function fillSaved(){
+  if(filling||navigator.onLine===false)return;filling=true;
+  try{for(const s of savedList())if(s.bpm==null&&!s.ed)await ensureInfo(s)}finally{filling=false}
+}
+const remember=s=>{if(!s||!s.u)return s;const c={...s};delete c.busy;delete c.x2;cat[s.u]={...(cat[s.u]||{}),...Object.fromEntries(Object.entries(c).filter(([,v])=>v!=null&&v!==''))};putCat();return cat[s.u]};
 const slim=s=>{const i=info(s);return{u:i.u,t:i.t,a:i.a||'',d:i.d==null?null:i.d,k:i.k||'',bpm:i.bpm==null?null:i.bpm,c:i.c||'',sub:i.sub||1,...(i.x2?{x2:1}:{})}};
 const MAXB=400,eb=s=>s&&s.bpm?Math.min(MAXB,Math.round(s.bpm*(s.x2?2:1)*10)/10):null;   // x2: se toca al doble de velocidad en ese culto
 const num=v=>String(v).replace('.',',');
@@ -653,7 +681,7 @@ const inflight=new Set(),tried=new Set();
 async function ensureInfo(s){
   if(!s||!s.u||!API||/^(local|man):/.test(String(s.u))||s.ed||s.bpm!=null||inflight.has(s.u)||tried.has(s.u))return;
   inflight.add(s.u);
-  try{const j=await api('/cancion?u='+encodeURIComponent(s.u));const r=remember({...j,a:s.a||j.a,t:s.t||j.t});Object.assign(s,r);tried.add(s.u);
+  try{const j=await api('/cancion?u='+encodeURIComponent(s.u));const r=remember({...j,a:s.a||j.a,t:s.t||j.t});Object.assign(s,r);tried.add(s.u);if(r.sv)saveLib();
     if(st.sel&&st.sel.u===s.u){st.sel=slim({...s,x2:st.sel.x2});if(!st.start)useSongTempo(st.sel);save()}
     if(st.cur&&st.cur.u===s.u){const had=st.cur.bpm;st.cur=slim({...s,x2:st.cur.x2});if(had==null)useSongTempo(st.cur);save()}   // el BPM llegó con la canción ya sonando
     inflight.delete(s.u);
@@ -668,7 +696,7 @@ async function fillInfo(my){
 }
 
 /* ================= CANCIONES ================= */
-function localMatch(q){const w=norm(q).split(/\s+/).filter(Boolean);return Object.values(cat).filter(s=>{const h=norm(s.t+' '+s.a);return w.every(x=>h.includes(x))}).slice(0,12).map(s=>({...s}))}
+function localMatch(q){const w=norm(q).split(/\s+/).filter(Boolean);return Object.values(cat).filter(s=>{const h=norm(s.t+' '+s.a);return w.every(x=>h.includes(x))}).sort((a,b)=>isSaved(b)-isSaved(a)).slice(0,40).map(s=>info(s))}
 async function search(q){
   const my=++qSeq;q=q.trim();
   if(mode==='tema'){renderChips(q);if(!q){view={kind:'',songs:[],artists:[]};renderRes()}return}
@@ -681,7 +709,7 @@ async function search(q){
     view.songs=[...online,...view.songs.filter(s=>!seen.has(s.u))];view.artists=j.artistas||[];view.obj={q};view.next=j.siguiente||null;
     view.msg=j.aprox?'No salió exacto; esto es lo más parecido':view.songs.length||view.artists.length?'':'Sin resultados en secuencias.com';
     renderRes();fillInfo(my);
-  }catch(e){if(my!==qSeq)return;view.msg=view.songs.length?'Sin conexión: mostrando canciones guardadas':'Sin conexión y sin canciones guardadas con ese nombre';renderRes()}
+  }catch(e){if(my!==qSeq)return;view.msg=view.songs.length?'Sin internet: mostrando las canciones de este teléfono':'Sin internet, y esa canción no está guardada';renderRes()}
 }
 /* Más resultados de la misma búsqueda */
 async function moreSearch(){
@@ -714,8 +742,10 @@ function renderChips(q){
 const inCulto=(c,u)=>c.songs.some(s=>s.u===u);
 function renderRes(){
   let h='';
+  const lib=!view.kind&&mode==='q';if(!view.kind)view.songs=lib?savedList():[];   // sin escribir nada: las guardadas
   if(view.kind==='artist'||view.kind==='tema')h+=`<div class="grp">${view.kind==='tema'?'Tema: ':''}${esc(view.obj.n)}</div>`;
   if(view.songs.length){
+    if(lib)h+=`<div class="grp">Guardadas (${view.songs.length}) · disponibles sin internet</div>`;
     if(view.kind==='q')h+='<div class="grp">Canciones</div>';
     const tgt=addTo&&cultos.find(c=>c.id===addTo);
     h+=view.songs.map((s,i)=>{const en=tgt&&tgt.songs.find(x=>x.u===s.u),on=!!en,dx=!!(en&&en.x2);return `<div class="it${tgt?' t':''}"><button class="pick" data-pick="${i}"><b>${esc(s.t)}</b><span>${meta(s)||'&nbsp;'}</span></button><span class="d dur bpmr${s.bpm?'':' wait'}">${s.bpm?num(eb({bpm:s.bpm,x2:dx}))+'<small>BPM</small>':inflight.has(s.u)?'…':'—'}</span>${tgt?`<button class="x2${dx?' on':''}" data-x2="${i}" aria-pressed="${dx}" aria-label="Doblar velocidad">x2</button>`:''}<button class="add${on?' in':''}" data-add="${i}" aria-label="${tgt?(on?'Quitar de ':'Agregar a ')+esc(tgt.name):'Agregar a un culto'}">${on?'✓':'+'}</button></div>`}).join('');
@@ -792,11 +822,11 @@ function mergeTeam(a,b){   // misma función que el Worker: gana el cambio más 
   for(const [id,m] of Object.entries(out.gone))if(out.cultos[id]&&(out.cultos[id].m||0)<=m)delete out.cultos[id];
   return out;
 }
-function teamPayload(){const songs={};Object.values(cat).forEach(s=>{if(s&&s.ed&&s.u)songs[s.u]=s});return{songs,cultos:Object.fromEntries(cultos.map(c=>[c.id,c])),gone}}
+function teamPayload(){const songs={};Object.values(cat).forEach(s=>{if(s&&(s.ed||s.sv)&&s.u)songs[s.u]=s});return{songs,cultos:Object.fromEntries(cultos.map(c=>[c.id,c])),gone}}
 function applyTeam(d){
   let sc=false,cc=false;
   for(const [u,s] of Object.entries(d.songs||{}))if(!cat[u]||(cat[u].m||0)<(s.m||0)){cat[u]=s;sc=true}
-  if(sc)put(KCAT,cat);
+  if(sc)putCat();
   for(const [id,m] of Object.entries(d.gone||{}))if(!(gone[id]>=m))gone[id]=m;
   put('crono-gone',gone);
   const map=new Map(cultos.map(c=>[c.id,c]));
@@ -804,6 +834,7 @@ function applyTeam(d){
   for(const [id,m] of Object.entries(gone)){const l=map.get(id);if(l&&(l.m||0)<=m){map.delete(id);cc=true}}
   if(cc){cultos=[...map.values()].sort((x,y)=>(x.o||0)-(y.o||0));cSnap=Object.fromEntries(cultos.map(c=>[c.id,cKey(c)]));put(KCUL,cultos);
     if(openCulto&&!cultos.some(c=>c.id===openCulto))openCulto=null}
+  if(cc)saveLib();
   if(sc||cc){renderCultos();renderRes();if($('dSong').open)renderSheet();tick()}
 }
 async function teamReq(method,body){
@@ -815,7 +846,7 @@ async function sync(){
   if(!team||!API)return;if(syncing){syncAgain=true;return}
   syncing=true;lastTry=Date.now();renderSync('☁ Sincronizando…');
   try{applyTeam(mergeTeam(await teamReq('GET'),teamPayload()));applyTeam(await teamReq('POST',teamPayload()));
-    lastSync=Date.now();localStorage.setItem('crono-sync-t',lastSync);syncErr=''}
+    lastSync=Date.now();localStorage.setItem('crono-sync-t',lastSync);syncErr='';fillSaved()}
   catch(e){syncErr=navigator.onLine===false?'Sin internet: los cambios quedan guardados en este teléfono':'No se pudo sincronizar ('+e.message+')'}
   syncing=false;renderSync();if(syncAgain){syncAgain=false;syncSoon()}
 }
@@ -849,7 +880,7 @@ function saveEdit(){
   if(!t)return err('Escriba el título de la canción.');
   if(bs&&!(bpm>=30&&bpm<=300))return err('El tempo debe ser un número entre 30 y 300.');
   let u=editCtx.u;const isNew=!u;if(isNew)u='man:'+Date.now().toString(36);
-  cat[u]={...(cat[u]||{}),u,t,a,bpm,c:eSig,sub:eSub,ed:1,m:Date.now()};put(KCAT,cat);syncSoon();   // ed: datos puestos a mano, no se reemplazan con secuencias.com
+  cat[u]={...(cat[u]||{}),u,t,a,bpm,c:eSig,sub:eSub,ed:1,m:Date.now()};putCat();syncSoon();   // ed: datos puestos a mano, no se reemplazan con secuencias.com
   const fresh=slim(cat[u]);   // los cultos muestran los datos nuevos solos (info() los toma de cat)
   if(isNew&&editCtx.culto){const c=cultos.find(x=>x.id===editCtx.culto);if(c){c.songs.push(eX2?{...fresh,x2:1}:fresh);saveC()}}
   if(st.sel&&st.sel.u===u){st.sel={...fresh,x2:st.sel.x2};if(!st.start)useSongTempo(st.sel)}
@@ -974,7 +1005,7 @@ $('dSongL').addEventListener('click',e=>{
 $('dSongOk').addEventListener('click',()=>$('dSong').close());
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){keepAwake();tick();if(Date.now()-lastTry>10000)sync()}});
-window.addEventListener('online',()=>sync());
+window.addEventListener('online',()=>{sync();fillSaved()});
 setInterval(()=>{if(!document.hidden&&team){if(Date.now()-lastTry>45000)sync();else renderSync()}},15000);
 setInterval(()=>{if(st.start)tick()},250);
 
@@ -984,7 +1015,7 @@ if(st.plan&&saved.start&&saved.plan.ci!=null)st.plan.i=saved.plan.ci;
 if(!st.sel)st.plan=null;
 setBpm(130);setSig(4);renderSounds();
 useSongTempo(info(st.sel));   // al reabrir, el tempo de la canción que quedó cargada
-tick();renderCultos();renderRes();keepAwake();renderSync();sync();
+saveLib();tick();renderCultos();renderRes();keepAwake();renderSync();sync();fillSaved();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
