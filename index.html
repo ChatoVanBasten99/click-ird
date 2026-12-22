@@ -144,6 +144,8 @@ li.now{background:#33302f;border-radius:10px}
 .dur.wait{color:var(--soft);font-weight:400}
 .add{min-height:44px;min-width:44px;border:0;border-radius:12px;background:var(--line);color:var(--ink);font:700 20px Archivo,sans-serif;cursor:pointer}
 .add.in{background:var(--acc);color:var(--hi)}
+.okc{display:inline-block;vertical-align:-2px;width:17px;height:17px;margin-right:6px;color:#5cc98a}
+#cList[hidden],#cNew[hidden],#libC[hidden]{display:none}
 .it.t{grid-template-columns:minmax(0,1fr) auto 44px 44px}
 .x2{min-height:44px;min-width:44px;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--soft);font:800 16px Archivo,sans-serif;cursor:pointer;touch-action:manipulation}
 .x2.on{background:var(--hi);border-color:var(--hi);color:var(--bg)}
@@ -275,13 +277,15 @@ footer a{color:var(--hi)}
   <!-- ============ CULTOS ============ -->
   <div class="tab" id="t-cultos" hidden>
     <div id="cHome" class="tab">
-      <header><h1>Cultos</h1></header>
+      <header><h1>Biblioteca</h1></header>
+      <div class="seg" id="libM"><button data-lib="set" class="on" aria-pressed="true">Setlist</button><button data-lib="can" aria-pressed="false">Canciones</button></div>
       <button class="syncb" id="syncB"><span id="syncT"></span></button>
       <div id="cList"></div>
+      <section class="card" id="libC" hidden></section>
       <button class="new" id="cNew">+ Nuevo culto</button>
     </div>
     <div id="cDet" class="tab" hidden>
-      <button class="back" id="cBack">‹ Cultos</button>
+      <button class="back" id="cBack">‹ Biblioteca</button>
       <header><h1 id="cName"></h1><span id="cTot"></span></header>
       <section class="card">
         <ol id="cSongs"></ol>
@@ -321,7 +325,7 @@ footer a{color:var(--hi)}
 
 <nav id="nav">
   <button data-tab="click" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-1.5-17h-5z"/><path d="M12 15l5-9"/></svg>Click</button>
-  <button data-tab="cultos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Cultos</button>
+  <button data-tab="cultos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Biblioteca</button>
   <button data-tab="canciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Canciones</button>
 </nav>
 
@@ -681,7 +685,7 @@ const inflight=new Set(),tried=new Set();
 async function ensureInfo(s){
   if(!s||!s.u||!API||/^(local|man):/.test(String(s.u))||s.ed||s.bpm!=null||inflight.has(s.u)||tried.has(s.u))return;
   inflight.add(s.u);
-  try{const j=await api('/cancion?u='+encodeURIComponent(s.u));const r=remember({...j,a:s.a||j.a,t:s.t||j.t});Object.assign(s,r);tried.add(s.u);if(r.sv)saveLib();
+  try{const j=await api('/cancion?v=5&u='+encodeURIComponent(s.u));delete j.campos;const r=remember({...j,a:s.a||j.a,t:s.t||j.t});Object.assign(s,r);tried.add(s.u);if(r.sv)saveLib();
     if(st.sel&&st.sel.u===s.u){st.sel=slim({...s,x2:st.sel.x2});if(!st.start)useSongTempo(st.sel);save()}
     if(st.cur&&st.cur.u===s.u){const had=st.cur.bpm;st.cur=slim({...s,x2:st.cur.x2});if(had==null)useSongTempo(st.cur);save()}   // el BPM llegó con la canción ya sonando
     inflight.delete(s.u);
@@ -740,6 +744,7 @@ function renderChips(q){
   $('chips').innerHTML=list.map(t=>`<button class="chip${view.obj&&view.kind==='tema'&&view.obj.id===t.id?' on':''}" data-theme="${t.id}">${esc(t.n)}</button>`).join('')||'<span class="empty">Ningún tema con ese nombre.</span>';
 }
 const inCulto=(c,u)=>c.songs.some(s=>s.u===u);
+const OKC='<svg class="okc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Guardada"><path d="M4 13l5 5L20 6"/></svg>';   // ya está en la biblioteca
 function renderRes(){
   let h='';
   const lib=!view.kind&&mode==='q';if(!view.kind)view.songs=lib?savedList():[];   // sin escribir nada: las guardadas
@@ -748,7 +753,7 @@ function renderRes(){
     if(lib)h+=`<div class="grp">Guardadas (${view.songs.length}) · disponibles sin internet</div>`;
     if(view.kind==='q')h+='<div class="grp">Canciones</div>';
     const tgt=addTo&&cultos.find(c=>c.id===addTo);
-    h+=view.songs.map((s,i)=>{const en=tgt&&tgt.songs.find(x=>x.u===s.u),on=!!en,dx=!!(en&&en.x2);return `<div class="it${tgt?' t':''}"><button class="pick" data-pick="${i}"><b>${esc(s.t)}</b><span>${meta(s)||'&nbsp;'}</span></button><span class="d dur bpmr${s.bpm?'':' wait'}">${s.bpm?num(eb({bpm:s.bpm,x2:dx}))+'<small>BPM</small>':inflight.has(s.u)?'…':'—'}</span>${tgt?`<button class="x2${dx?' on':''}" data-x2="${i}" aria-pressed="${dx}" aria-label="Doblar velocidad">x2</button>`:''}<button class="add${on?' in':''}" data-add="${i}" aria-label="${tgt?(on?'Quitar de ':'Agregar a ')+esc(tgt.name):'Agregar a un culto'}">${on?'✓':'+'}</button></div>`}).join('');
+    h+=view.songs.map((s,i)=>{const en=tgt&&tgt.songs.find(x=>x.u===s.u),on=!!en,dx=!!(en&&en.x2);return `<div class="it${tgt?' t':''}"><button class="pick" data-pick="${i}"><b>${!lib&&isSaved(cat[s.u])?OKC:''}${esc(s.t)}</b><span>${meta(s)||'&nbsp;'}</span></button><span class="d dur bpmr${s.bpm?'':' wait'}">${s.bpm?num(eb({bpm:s.bpm,x2:dx}))+'<small>BPM</small>':inflight.has(s.u)?'…':'—'}</span>${tgt?`<button class="x2${dx?' on':''}" data-x2="${i}" aria-pressed="${dx}" aria-label="Doblar velocidad">x2</button>`:''}<button class="add${on?' in':''}" data-add="${i}" aria-label="${tgt?(on?'Quitar de ':'Agregar a ')+esc(tgt.name):'Agregar a un culto'}">${on?'✓':'+'}</button></div>`}).join('');
   }
   if(view.next)h+='<button class="more" id="more">Más canciones</button>';
   if(view.kind==='q'&&!/^(Buscando|Cargando)/.test(view.msg||''))h+=`<button class="more" id="mk">+ ¿No está? Crear "${esc($('q').value.trim())}" a mano</button>`;
@@ -794,9 +799,19 @@ function toggleIn(c,s){
 }
 
 /* ================= CULTOS ================= */
+/* Biblioteca: setlists o canciones guardadas */
+let libMode='set',libSongs=[];
+function renderLib(){
+  const can=libMode==='can';
+  [...$('libM').children].forEach(b=>{const on=b.dataset.lib===libMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('cList').hidden=$('cNew').hidden=can;$('libC').hidden=!can;if(!can)return;
+  libSongs=savedList();
+  $('libC').innerHTML=libSongs.length?`<div class="grp">${libSongs.length} ${libSongs.length===1?'canción guardada':'canciones guardadas'}</div>`+libSongs.map((s,i)=>`<div class="it"><button class="pick" data-ls="${i}"><b>${esc(s.t)}</b><span>${meta(s)||'&nbsp;'}</span></button><span class="d dur bpmr${s.bpm?'':' wait'}">${s.bpm?num(s.bpm)+'<small>BPM</small>':'—'}</span><button class="add" data-ls="${i}" aria-label="Agregar a un setlist">+</button></div>`).join('')
+    :'<p class="empty">Todavía no hay canciones guardadas. Se guardan solas al agregarlas a un setlist.</p>';
+}
 function renderCultos(){
   $('cList').innerHTML=cultos.map(c=>`<button class="culto" data-open="${esc(c.id)}"><div><b>${esc(c.name)}</b><span>${c.songs.length} ${c.songs.length===1?'canción':'canciones'}</span></div><span class="tt">›</span></button>`).join('');
-  renderCulto();
+  renderLib();renderCulto();
 }
 function renderCulto(){
   const c=openCulto&&cultos.find(x=>x.id===openCulto);
@@ -948,6 +963,8 @@ $('undo').addEventListener('click',()=>{
   undoData=null;$('msg').hidden=true;save();tick();renderCultos();keepAwake();
 });
 $('cList').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){openCulto=b.dataset.open;renderCulto();scrollTo(0,0)}});
+$('libM').addEventListener('click',e=>{const b=e.target.closest('[data-lib]');if(b){libMode=b.dataset.lib;renderLib()}});
+$('libC').addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(b)openSheet(libSongs[+b.dataset.ls])});
 $('cBack').addEventListener('click',()=>{openCulto=null;renderCultos()});
 $('cNew').addEventListener('click',()=>askName('Nuevo culto','',n=>{cultos.push({id:'c'+Date.now().toString(36),name:n,songs:[],o:Date.now()});saveC();renderCultos()}));
 $('syncB').addEventListener('click',()=>{
